@@ -1,4 +1,4 @@
-const KEEP = new Set(["/assets/geologica-latin-BBL8hQxZ.woff2","/assets/scheherazade-new-latin-Bpgk7fz_.woff2","/assets/portrait-XARtQxqf.webp","/assets/scheherazade-new-arabic-UkKrbG-T.woff2","/assets/aurex-BZkyVCul.webp","/assets/door-wide-B7L5PPqZ.webp","/assets/door-tall-ClPi-Sfg.webp","/assets/aurex-far-0AxIG7Er.webp","/assets/index-DOtP9lTV.js","/assets/hall-CKr1cFXl.js"]);
+const KEEP = new Set(["/assets/geologica-latin-BBL8hQxZ.woff2","/assets/scheherazade-new-latin-Bpgk7fz_.woff2","/assets/scheherazade-new-arabic-UkKrbG-T.woff2","/assets/aurex-BZkyVCul.webp","/assets/nure-desktop-DxYvqenO.webp","/assets/portrait-XARtQxqf.webp","/assets/door-wide-a8z55LDc.webp","/assets/door-tall-C0N-e8Kl.webp","/assets/aurex-far-0AxIG7Er.webp","/assets/nure-phone-5Mlf1POi.webp","/assets/index-CUjmOK9I.js","/assets/hall-BtC1rWes.js"]);
 const NAME = "site";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil((async () => {
