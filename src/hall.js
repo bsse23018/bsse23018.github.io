@@ -29,7 +29,7 @@ await Promise.race([new Promise(r=>setTimeout(r,8000)),Promise.all([document.fon
 const S=new T.Scene();S.background=new T.Color(FOG);S.fog=new T.Fog(FOG,12,74);
 const cam=new T.PerspectiveCamera(42,1,.1,220);
 const mesh=(g,m,x=0,y=0,z=0,p=S)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);p.add(o);return o};
-const canvas=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t};
+const canvas=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=16;return t};
 
 // Eight-point star, the motif shared by the stone, the floor and the end window.
 const star=(g,x,y,r)=>{g.beginPath();for(let i=0;i<16;i++){const a=i*Math.PI/8,q=i%2?r*.765:r;g[i?'lineTo':'moveTo'](x+Math.cos(a)*q,y+Math.sin(a)*q)}g.closePath()};
@@ -99,7 +99,7 @@ const jaali=canvas(1024,1024,(g,w)=>{g.fillStyle='#000';g.fillRect(0,0,w,w);cons
 const glow=canvas(512,512,(g,w)=>{const s=g.createRadialGradient(w/2,w*.55,10,w/2,w*.55,w*.6);s.addColorStop(0,'#fff3d6');s.addColorStop(.25,'#ffc777');s.addColorStop(.65,'#e8743c');s.addColorStop(1,'#6a2a20');g.fillStyle=s;g.fillRect(0,0,w,w)});
 const sunM=new T.MeshBasicMaterial({map:glow,fog:false});sunM.color.setScalar(1.7);mesh(new T.PlaneGeometry(CW,CH),sunM,0,CH/2,END-1.2);
 const scr=new T.MeshStandardMaterial({color:0x8a4631,roughness:.9,fog:false,alphaTest:.5});
-{const c=jaali.image,g=document.createElement('canvas');g.width=g.height=1024;const x=g.getContext('2d');x.drawImage(c,0,0);const d=x.getImageData(0,0,1024,1024);for(let i=0;i<d.data.length;i+=4){const v=255-d.data[i];d.data[i]=d.data[i+1]=d.data[i+2]=v}x.putImageData(d,0,0);const t=new T.CanvasTexture(g);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(1.3,1.09);t.anisotropy=8;scr.alphaMap=t}
+{const c=jaali.image,g=document.createElement('canvas');g.width=g.height=1024;const x=g.getContext('2d');x.drawImage(c,0,0);const d=x.getImageData(0,0,1024,1024);for(let i=0;i<d.data.length;i+=4){const v=255-d.data[i];d.data[i]=d.data[i+1]=d.data[i+2]=v}x.putImageData(d,0,0);const t=new T.CanvasTexture(g);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(1.3,1.09);t.anisotropy=16;scr.alphaMap=t}
 mesh(new T.PlaneGeometry(CW,CH),scr,0,CH/2,END-.5);
 const rd=Mu.roundel(),pl=Mu.blank(4.3,1);slabs.push([mesh(new T.PlaneGeometry(4.3,1),new T.MeshStandardMaterial({map:pl,emissive:0xffffff,emissiveMap:pl,emissiveIntensity:.42,fog:false}),0,2.12,END-.38),END,24,.42]);mesh(new T.CircleGeometry(1.55,72),new T.MeshStandardMaterial({map:rd,emissive:0xffffff,emissiveMap:rd,emissiveIntensity:.42,roughness:.4,fog:false}),0,4.5,END-.4);mesh(new T.TorusGeometry(1.58,.07,10,72),new T.MeshStandardMaterial({color:0xd09a45,metalness:.5,roughness:.35,emissive:0x4a2a08,fog:false}),0,4.5,END-.4);
 
@@ -169,7 +169,7 @@ function queue(dt,near){drip+=dt;const left=jobs.reduce((a,j)=>a+(j.s===0),0)+pe
   jobs=jobs.filter(j=>j.s<2||j.t<.75);led.forEach((m,i)=>m.color.set(work[i]>0?0x8fffe6:0x2f6f6f));
   for(let i=0;i<NQ;i++){const j=jobs[i];if(j){dm.position.set(j.x,j.y,j.z);dm.scale.setScalar(j.s===2?Math.max(.01,1-j.t/.75):1)}else dm.scale.setScalar(0);dm.updateMatrix();cubes.setMatrixAt(i,dm.matrix);cubes.setColorAt(i,j&&j.s===2?cB:cA)}
   cubes.instanceMatrix.needsUpdate=true;cubes.instanceColor.needsUpdate=true}
-const sign=(x,w)=>{const c=document.createElement('canvas');c.width=w*600;c.height=144;const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;mesh(new T.PlaneGeometry(w,.24),new T.MeshBasicMaterial({map:t,transparent:true}),x,.21,.853,X1);return txt=>{const g=c.getContext('2d');g.clearRect(0,0,c.width,144);g.font='600 92px Geologica,sans-serif';g.textAlign='center';g.fillStyle='#5a2316';g.fillText(txt,c.width/2,104);t.needsUpdate=true}};
+const sign=(x,w)=>{const c=document.createElement('canvas');c.width=w*600;c.height=144;const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=16;mesh(new T.PlaneGeometry(w,.24),new T.MeshBasicMaterial({map:t,transparent:true}),x,.21,.853,X1);return txt=>{const g=c.getContext('2d');g.clearRect(0,0,c.width,144);g.font='600 92px Geologica,sans-serif';g.textAlign='center';g.fillStyle='#5a2316';g.fillText(txt,c.width/2,104);t.needsUpdate=true}};
 const qs=sign(-.62,2);sign(1.25,.95)('Workers');function tally(n){qs('Queue: '+n+' waiting')}
 await breathe();if(!wanted())return;
 // Tayyab Chat: one message, three devices.
@@ -179,7 +179,7 @@ const rr=(w,h,r)=>{const p=new T.Shape(),x=w/2,y=h/2;p.moveTo(-x+r,-y);p.lineTo(
 const plate=(w,h,r)=>{const g=new T.ShapeGeometry(rr(w,h,r),10),p=g.attributes.position,u=g.attributes.uv;for(let i=0;i<p.count;i++)u.setXY(i,p.getX(i)/w+.5,p.getY(i)/h+.5);return g};
 const gilt=new T.MeshStandardMaterial({color:0xd09a45,metalness:.55,roughness:.32,emissive:0x3a2208}),pane=new T.MeshBasicMaterial({color:0x040607});
 const devs=[['Web',2.1,1.3,-.62,1.26],['iPhone',.62,1.27,.82,1.067],['Android',.62,1.29,1.42,1.074]].map(([n,w,h,x,y],i)=>{const g=new T.Group();g.position.set(x,y,i?.08:-.1);g.rotation.order='YXZ';g.rotation.y=[.1,.02,-.12][i];X2.add(g);if(i)g.scale.setScalar(.68);
-  const c=document.createElement('canvas'),k=i?620:400,b=i?.045:.07;c.width=Math.round((w-b)*k);c.height=Math.round((h-b)*k);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;const sm=new T.MeshBasicMaterial({map:t});
+  const c=document.createElement('canvas'),k=i?620:400,b=i?.045:.07;c.width=Math.round((w-b)*k);c.height=Math.round((h-b)*k);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=16;const sm=new T.MeshBasicMaterial({map:t});
   if(!i){mesh(new RoundedBoxGeometry(w,h,.07,4,.035),dark,0,0,0,g);mesh(new T.PlaneGeometry(w-b,h-b),sm,0,0,.037,g);mesh(new T.CylinderGeometry(.045,.06,.2,16),dark,0,-h/2-.06,-.02,g);mesh(new RoundedBoxGeometry(.6,.03,.3,3,.014),dark,0,-h/2-.125,0,g);return{c,t,n,i}}
   const r=i===1?.105:.06,band=new T.MeshStandardMaterial(i===1?{color:0xb9ab98,metalness:.5,roughness:.35,emissive:0x2a241c}:{color:0x5f7d72,metalness:.5,roughness:.35,emissive:0x12201b});
   g.rotation.x=-.17;const body=mesh(new T.ExtrudeGeometry(rr(w-.02,h-.02,r-.01),{depth:.04,bevelEnabled:true,bevelSize:.01,bevelThickness:.012,bevelSegments:3,curveSegments:10}),band,0,0,-.03,g);
@@ -198,7 +198,7 @@ paint();const ringM=new T.MeshBasicMaterial({color:new T.Color(0xffb560).multipl
 document.getElementById('msg').onclick=()=>{log.push((log.at(-1)+1)%lines.length);if(log.length>5)log.shift();pulse=1;paint()};
 await breathe();if(!wanted())return;
 // Framed photographs with garlands.
-const load=u=>{const t=u?new T.TextureLoader().load(u):new T.Texture();t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t},F0map=load(aurexFar),F3map=load(),
+const load=u=>{const t=u?new T.TextureLoader().load(u):new T.Texture();t.colorSpace=T.SRGBColorSpace;t.anisotropy=16;return t},F0map=load(aurexFar),F3map=load(),
   // The full photographs arrive after the hall is open; from the doorway the small one is sharp enough.
   full=(map,u)=>new T.ImageLoader().loadAsync(u).then(async im=>{await im.decode?.().catch(()=>{});map.dispose();map.image=im;map.needsUpdate=true;R.initTexture(map)}).catch(()=>{}),rnd=a=>(Math.random()-.5)*a;
 function along(o,from,step,size,spread){const P=[];let c=0;for(let i=1;i<o.length;i++){const[a,b]=o[i-1],[x,y]=o[i],l=Math.hypot(x-a,y-b);for(c+=l;c>step;c-=step){const k=1-(c-step)/l,Y=b+(y-b)*k;if(Y>from)P.push([a+(x-a)*k+rnd(spread),Y+rnd(spread),.1+Math.random()*.08,size*(.75+Math.random()*.5)])}}return P}
@@ -235,8 +235,14 @@ const probe=new T.PerspectiveCamera(),pt=new T.Vector3();
 function fit(){const st=stops();texts.forEach((el,i)=>{if(!i)return;const[z,x,lx,ly]=st[i];probe.copy(cam);probe.position.set(x,1.72,z);probe.lookAt(lx,ly,z-7);probe.updateMatrixWorld();
   const at=i<5?Q[i].at+.2:END-.36,low=i<5?LY-LH/2-.05:1.6,hw=i<5?LW/2:2.2,ys=[-hw,hw].map(X=>{pt.set(X,low,at).project(probe);return(1-pt.y)/2*H}),line=i===5&&!port?H*.12:Math.max(...ys),pad=parseFloat(getComputedStyle(el).bottom)||0,room=H-pad-line-18;
   let k=1;el.style.setProperty('--k',k);while(k>.66&&el.offsetHeight>room)el.style.setProperty('--k',k=+(k-.03).toFixed(2));el.style.setProperty('--up',Math.round(Math.max(0,Math.min(H*.2,H-pad-el.offsetHeight-line-4)))+'px')})}
-let W,H,port,dpr=Math.min(devicePixelRatio||1,innerWidth<800?1.5:1.25);
-function size(){W=innerWidth;H=innerHeight;port=W/H<.8;X0.position.x=port?1.8:2.35;X0.scale.setScalar(port?.76:.88);X2.position.x=port?1.42:1.75;X2.scale.setScalar(port?.88:1.12);R.setPixelRatio(dpr);R.setSize(W,H,false);comp.setPixelRatio(dpr);comp.setSize(W,H);cam.aspect=W/H;cam.fov=port?58:42;port?cam.setViewOffset(W,H,0,H*.2,W,H):cam.clearViewOffset();cam.updateProjectionMatrix();words.size(W,H);fit()}
+// Sharpness. "best" is used whenever the visitor stands still; "pace" is the sharpest level this machine can walk at.
+let W,H,port;const best=Math.min(devicePixelRatio||1,2),pace=[.75,.87,1,1.25,1.5].filter(v=>v<best).concat(Math.min(best,1.5)).filter((v,i,a)=>a.indexOf(v)===i);
+let ceil=pace.length-1,lv=pace.findLastIndex(v=>v<=(innerWidth<800?1.5:1.25)),sharp=false;
+// A device that had to walk at a lower level starts there next time, and may still climb.
+const memo=v=>{try{return v?localStorage.setItem('pace',v):+localStorage.getItem('pace')}catch{return 0}};
+if(memo())lv=Math.min(lv,Math.max(0,pace.findLastIndex(v=>v<=memo())));let dpr=pace[lv];
+const res=()=>{R.setPixelRatio(dpr);R.setSize(W,H,false);comp._pixelRatio=dpr;comp.setSize(W,H)};
+function size(){W=innerWidth;H=innerHeight;port=W/H<.8;X0.position.x=port?1.8:2.35;X0.scale.setScalar(port?.76:.88);X2.position.x=port?1.42:1.75;X2.scale.setScalar(port?.88:1.12);res();cam.aspect=W/H;cam.fov=port?58:42;port?cam.setViewOffset(W,H,0,H*.2,W,H):cam.clearViewOffset();cam.updateProjectionMatrix();words.size(W,H);fit()}
 size();
 
 let walk=null,lin=0,test;
@@ -277,14 +283,19 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
 texts.forEach((el,i)=>el.addEventListener('focusin',()=>{if(wanted()&&i!==here())go(i)}));
 // Turning a phone or resizing the window keeps the visitor at the same place in the hall.
 let wide=innerWidth;addEventListener('resize',()=>{if(!wanted())return;size();if(innerWidth!==wide){wide=innerWidth;scrollTo(0,yOf(walk?walk.to:p));if(walk){p=walk.to;pv=0;walk=null}}});
-// Drop resolution in small steps until the walk runs smoothly on this machine.
-let last=0,slow=0,n=0,odd=false,stir=0;addEventListener('pointermove',()=>{stir=performance.now()},{passive:true});
+// Resolution moves in small steps to the sharpest level that still walks smoothly here. A level that proved too heavy is not tried again.
+let last=0,slow=0,n=0,good=0,quiet=0,odd=false,stir=0;addEventListener('pointermove',()=>{stir=performance.now()},{passive:true});
 function loop(t){if(!wanted())return;requestAnimationFrame(loop);
   // When the visitor stands still, only lamps, dust and sky move. Every second frame is enough, and saves battery.
   const calm=!walk&&Math.abs(pv)<.002&&Math.abs(target()-p)<.002&&!petals.stats.air&&pulse<=0&&Math.abs(p-2)>.3&&t-stir>1500&&t>4000;
   if(calm&&(odd=!odd))return;
   rest=calm?rest+1:0;
-  const d=t-last,dt=Math.min(.05,d/1000);if(last&&!calm&&document.visibilityState==='visible'&&t>2500&&d<200){n++;if(d>23)slow++;if(n>=45){if(slow>18&&dpr>.75){dpr=Math.max(.75,dpr*.86);size()}n=0;slow=0}}last=t;frame(dt,t/1000);signs()}
+  const d=t-last,dt=Math.min(.05,d/1000),settled=!walk&&Math.abs(pv)<.002&&Math.abs(target()-p)<.002&&!petals.stats.air;
+  quiet=settled?quiet+d:0;const want=settled&&quiet>500&&t>4000;
+  if(want!==sharp){sharp=want;n=slow=0;const v=sharp?best:pace[lv];if(v!==dpr){dpr=v;res()}}
+  else if(last&&!sharp&&document.visibilityState==='visible'&&t>2500&&d<200&&++n>8){if(d>23)slow++;if(n>=53){
+    if(slow>18&&lv>0){ceil=--lv;good=0;dpr=pace[lv];memo(dpr);res()}else if(slow<3&&lv<ceil&&++good>=2){lv++;good=0;dpr=pace[lv];memo(dpr);res()}else if(slow>=3)good=0;n=slow=0}}
+  last=t;frame(dt,t/1000);signs()}
 performance.mark('hall-built');
 // Prepare every shader before showing anything, so neither the opening nor the walk stutters.
 const post=new T.Scene();for(const m of[bloom.materialHighPassFilter,...bloom.separableBlurMaterials,bloom.compositeMaterial,bloom.blendMaterial,bloom.basic])post.add(new T.Mesh(new T.PlaneGeometry(),m));

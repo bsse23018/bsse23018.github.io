@@ -106,3 +106,6 @@ Design ideas not done yet:
 - While the visitor stands still, the floor's reflection is kept and refreshed only now and then. It is live while walking.
 - `npm run deploy` now builds first. It publishes to the `bsse23018` GitHub account, so that account must be the active one (`gh auth status` shows it).
 - The site is live but kept out of search results for now. To open it to search: remove the `noindex` line in `index.html`, move the files in `design-previews/search-later/` back to `public/`, and deploy.
+- Sharpness: standing still uses the screen's full resolution (up to 2x). Walking uses the sharpest level the device can keep smooth, can climb back up, and is remembered for the next visit.
+- `vite.config.js` also writes `sw.js`, which keeps the site's files on the visitor's device. The page itself is always fetched fresh, so a new deploy shows at once.
+- Computers without a graphics card start on the plain page, with a button into the hall.

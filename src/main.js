@@ -17,3 +17,14 @@ if (root.classList.contains('gl')) {
   });
   canvas.addEventListener('webglcontextrestored', () => clearTimeout(lost));
 }
+
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  addEventListener('load', async () => {
+    try {
+      await navigator.serviceWorker.register('/sw.js');
+      const { active } = await navigator.serviceWorker.ready;
+      // Once the visitor has settled in, keep what this visit already downloaded.
+      setTimeout(() => active.postMessage(performance.getEntriesByType('resource').map((r) => new URL(r.name).pathname)), 8000);
+    } catch {}
+  });
+}
