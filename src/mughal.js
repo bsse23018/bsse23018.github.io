@@ -67,7 +67,7 @@ const COL=[0xc3132b,0xc3132b,0xe0394a,0xfff4e6,0xfff4e6,0xf59a1c,0xf59a1c,0xf2a0
 // pts: [x,y,z,size]; flowers face +z with some scatter.
 export function bloom(parent,pts,leaves=1.3){const o=new T.Object3D(),f=new T.InstancedMesh(rose,roseM,pts.length),n=Math.round(pts.length*leaves),l=new T.InstancedMesh(lg,leafM,n);const r=()=>Math.random()-.5;
   pts.forEach(([x,y,z,s],i)=>{o.position.set(x,y,z);o.rotation.set(Math.PI/2+r()*.9,r()*3,r()*.9);o.scale.setScalar(s);o.updateMatrix();f.setMatrixAt(i,o.matrix);f.setColorAt(i,COL[Math.random()*COL.length|0])});
-  for(let i=0;i<n;i++){const[x,y,z,s]=pts[i%pts.length];o.position.set(x+r()*s,y+r()*s,z-s*.25);o.rotation.set(r()*1.2,r()*1.2,Math.random()*6.3);o.scale.setScalar(s*1.7);o.updateMatrix();l.setMatrixAt(i,o.matrix)}f.frustumCulled=l.frustumCulled=false;parent.add(l,f)}
+  for(let i=0;i<n;i++){const[x,y,z,s]=pts[i%pts.length];o.position.set(x+r()*s,y+r()*s,z-s*.25);o.rotation.set(r()*1.2,r()*1.2,Math.random()*6.3);o.scale.setScalar(s*1.7);o.updateMatrix();l.setMatrixAt(i,o.matrix)}f.frustumCulled=l.frustumCulled=false;l.userData.far=true;parent.add(l,f)}
 // Petals and wind. Scrolling raises a gust that crosses the hall from left to right. It picks up
 // some of the petals lying on the floor and carries them out through the arches, and brings new
 // ones in behind it, which flutter down and stay. They are held below the line of sight to the ayat.
@@ -80,7 +80,10 @@ export function petals(parent,n){const L=26,g0=petalGeo(),g=new T.InstancedBuffe
   const o=new T.Mesh(g,new T.ShaderMaterial({side:T.DoubleSide,vertexShader:`attribute vec3 p,q,ca,cb;attribute float sz;varying vec3 c;varying float f;
   mat3 rx(float a){float k=sin(a),q=cos(a);return mat3(1.,0.,0.,0.,q,k,0.,-k,q);}mat3 ry(float a){float k=sin(a),q=cos(a);return mat3(q,0.,-k,0.,1.,0.,k,0.,q);}
   void main(){mat3 M=ry(q.y)*rx(q.x);vec3 nn=M*vec3(0.,0.,1.);float l=.42+.5*abs(nn.y)+.15*nn.x;c=mix(ca,cb,smoothstep(-.35,.45,position.y))*l*(.75+position.z*1.6);
-  vec4 v=viewMatrix*vec4(p+M*position*sz*q.z,1.);f=smoothstep(12.,26.,-v.z);gl_Position=projectionMatrix*v;}`,fragmentShader:`varying vec3 c;varying float f;void main(){gl_FragColor=vec4(mix(c,vec3(.02,.025,.03),f*.8),1.);}`}));
+  vec4 v=viewMatrix*vec4(p+M*position*sz*q.z,1.);f=smoothstep(12.,26.,-v.z);gl_Position=projectionMatrix*v;}`,fragmentShader:`varying vec3 c;varying float f;void main(){gl_FragColor=vec4(mix(c,vec3(.02,.025,.03),f*.8),1.);
+#include <tonemapping_fragment>
+#include <colorspace_fragment>
+}`}));
   o.frustumCulled=false;parent.add(o);let clock=9,id=0;const stats={gusts:0,lifted:0,left:0,landed:0};
   const enter=(p,ez)=>{p.x=-5.6-R()*2.6;p.y=.4+R()*2.1;p.z=ez-3-Math.pow(R(),1.3)*13;p.vx=3+R()*3.5;p.vy=.3+R()*1.1;p.vz=(R()-.5)*1.2;p.air=1;p.seen=id;p.wa=3+R()*6;p.wb=(R()-.5)*8};
   const step=(dt,t,cam,speed,cap)=>{const e=cam.position,v=Math.abs(speed);clock+=dt;
@@ -120,7 +123,10 @@ export function garden(S,still){const up=[];const m4=(x,y,z,s=1,sy=s)=>new T.Mat
   c+=vec3(1.1,.45,.12)*pow(max(0.,1.-abs(y-.0)*3.2),3.)*pow(max(0.,-v.z),2.)*.6;
   vec2 q=vec2(atan(v.x,-v.z)*3.2,y*11.);float k=fb(q*vec2(1.,1.)+vec2(t*.012,0.));float cl=smoothstep(.47,.74,k)*smoothstep(.0,.08,y)*(1.-smoothstep(.3,.62,y));vec3 cc=mix(vec3(1.5,.62,.34),vec3(.34,.20,.32),smoothstep(.04,.34,y));c=mix(c,cc,cl*.75);
   vec2 g=vec2(atan(v.x,v.z)*60.,asin(clamp(y,-1.,1.))*60.);vec2 id=floor(g);float r=h(id);vec2 f=fract(g)-.5-(vec2(h(id+3.),h(id+9.))-.5)*.6;float st=step(.955,r)*smoothstep(.11,.0,length(f))*smoothstep(.2,.5,y)*(.7+.3*sin(t*1.7+r*90.));c+=st*vec3(1.2,1.15,1.);
-  if(y<0.)c=mix(c,vec3(.05,.07,.08),smoothstep(0.,-.05,y));gl_FragColor=vec4(c,1.);}`}));sky.renderOrder=10;S.add(sky);
+  if(y<0.)c=mix(c,vec3(.05,.07,.08),smoothstep(0.,-.05,y));gl_FragColor=vec4(c,1.);
+#include <tonemapping_fragment>
+#include <colorspace_fragment>
+}`}));sky.renderOrder=10;S.add(sky);
   // Crescent and star, high on the left side
   const moon=new T.Mesh(new T.PlaneGeometry(9,9),new T.MeshBasicMaterial({map:tex(256,256,g=>{g.fillStyle='#fff6df';g.beginPath();g.arc(128,128,70,0,7);g.fill();g.globalCompositeOperation='destination-out';g.beginPath();g.arc(156,112,62,0,7);g.fill()}),transparent:true,fog:false,depthWrite:false}));moon.material.color.setScalar(1.5);moon.position.set(-104,46,-96);moon.lookAt(0,2,-20);S.add(moon);
   const lam=(c,e=0)=>new T.MeshLambertMaterial({color:c,emissive:e,fog:false});
@@ -137,7 +143,7 @@ export function garden(S,still){const up=[];const m4=(x,y,z,s=1,sy=s)=>new T.Mat
   const face=(w,h,n)=>tex(n*150,Math.round(n*150*h/w),(g,X,Y)=>{const c=X/n;g.fillStyle='#a65a40';g.fillRect(0,0,X,Y);for(let i=0;i<n;i++){const x=i*c;g.strokeStyle='#ecd9c0';g.lineWidth=5;g.strokeRect(x+12,14,c-24,Y-14);const L=g.createLinearGradient(0,Y*.2,0,Y);L.addColorStop(0,'#5a2a1c');L.addColorStop(1,'#ffbd6a');g.fillStyle=L;g.beginPath();const a=x+c*.2,b=x+c*.8,m=x+c/2,t=Y*.24;g.moveTo(a,Y);g.lineTo(a,Y*.52);g.quadraticCurveTo(a,Y*.33,m,t);g.quadraticCurveTo(b,Y*.33,b,Y*.52);g.lineTo(b,Y);g.fill();g.lineWidth=4;g.stroke()}});
   const fA=new T.MeshBasicMaterial({map:face(36,7,9),fog:false}),fB=new T.MeshBasicMaterial({map:face(10.5,11,1),fog:false});fA.color.setScalar(.72);fB.color.setScalar(.85);const wg=mrg(W),sg=mrg(St);
   // Both sides of the hall share every outdoor shape: each is stored once and drawn everywhere in one go.
-  const I=(g,m,a)=>{const o=new T.InstancedMesh(g,m,a.length);a.forEach((x,i)=>o.setMatrixAt(i,x));o.frustumCulled=false;S.add(o)};
+  const I=(g,m,a)=>{const o=new T.InstancedMesh(g,m,a.length);a.forEach((x,i)=>o.setMatrixAt(i,x));o.frustumCulled=false;o.userData.far=true;S.add(o)};
   const mosques=[[1,-18],[-1,-34],[1,-74],[-1,-92]].map(([s,z])=>new T.Matrix4().makeRotationY(-s*Math.PI/2).setPosition(s*50,-.6,z));
   I(wg,white,mosques);I(sg,stoneM,mosques);I(put(new T.PlaneGeometry(37,7),0,3.9,4.03),fA,mosques);I(put(new T.PlaneGeometry(10.8,10.8),0,5.7,4.75),fB,mosques);
   const[cw,cs]=chh(1.5,2.7),tr=[],ch=[],cz=[];
@@ -146,13 +152,19 @@ export function garden(S,still){const up=[];const m4=(x,y,z,s=1,sy=s)=>new T.Mat
   for(const s of[1,-1]){const q=(g,list,x,y,z)=>list.push(put(g,s*x,y,z));q(flat(150,260),lawns,81,-.62,-34);
     q(flat(7,220),water,16.5,-.52,-34);for(const x of[12.4,20.6])q(new T.BoxGeometry(1.1,.22,220),paths,x,-.5,-34);for(let z=6;z>-100;z-=32){q(flat(26,5),water,33,-.52,z-6);for(const d of[-3,3])q(new T.BoxGeometry(26,.22,.9),paths,33,-.5,z-6+d)}
     for(let z=6;z>-104;z-=8){tr.push(m4(s*10.4,-.6,z,.62+Math.random()*.12,.66+Math.random()*.1));tr.push(m4(s*23,-.6,z+4,1+Math.random()*.2,1.05+Math.random()*.25))}for(let z=2;z>-110;z-=16)ch.push(m4(s*(28),-.6,z,1.05));for(let z=2;z>-100;z-=8)cz.push([s*16.5,z-2])}
-  const wt=new T.ShaderMaterial({fog:false,uniforms:{t:{value:0}},vertexShader:`varying vec3 w;void main(){w=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}`,fragmentShader:`varying vec3 w;uniform float t;void main(){vec3 v=normalize(w-cameraPosition);float r=sin(w.x*3.1+t*1.1+sin(w.z*1.7))*.5+sin(w.z*4.3-t*.9+sin(w.x*2.3))*.5;float y=-v.y+r*.035;vec3 c=mix(vec3(1.1,.45,.2),vec3(.5,.24,.27),smoothstep(.0,.12,y));c=mix(c,vec3(.03,.12,.2),smoothstep(.08,.42,y));c+=pow(max(0.,r),9.)*vec3(.7,.45,.25);gl_FragColor=vec4(c*.85,1.);}`});up.push(t=>wt.uniforms.t.value=t);
+  const wt=new T.ShaderMaterial({fog:false,uniforms:{t:{value:0}},vertexShader:`varying vec3 w;void main(){w=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}`,fragmentShader:`varying vec3 w;uniform float t;void main(){vec3 v=normalize(w-cameraPosition);float r=sin(w.x*3.1+t*1.1+sin(w.z*1.7))*.5+sin(w.z*4.3-t*.9+sin(w.x*2.3))*.5;float y=-v.y+r*.035;vec3 c=mix(vec3(1.1,.45,.2),vec3(.5,.24,.27),smoothstep(.0,.12,y));c=mix(c,vec3(.03,.12,.2),smoothstep(.08,.42,y));c+=pow(max(0.,r),9.)*vec3(.7,.45,.25);gl_FragColor=vec4(c*.85,1.);
+#include <tonemapping_fragment>
+#include <colorspace_fragment>
+}`});up.push(t=>wt.uniforms.t.value=t);
   for(const[list,m]of[[lawns,lawn],[water,wt],[paths,pathM]])S.add(new T.Mesh(mrg(list),m));
   I(cyp,dark,tr);I(cw,white,ch);I(cs,stoneM,ch);I(new T.SphereGeometry(.24,8,6),lit,ch.map(m=>m.clone().multiply(new T.Matrix4().setPosition(0,2,0))));
   // Fountains
   const N=46,fp=new Float32Array(cz.length*N*3),fs=new Float32Array(cz.length*N*2);cz.forEach(([x,z],i)=>{for(let k=0;k<N;k++){const j=i*N+k;fp.set([x,-.5,z],j*3);fs.set([Math.random(),Math.random()*6.28],j*2)}});const fg=new T.BufferGeometry();fg.setAttribute('position',new T.BufferAttribute(fp,3));fg.setAttribute('s',new T.BufferAttribute(fs,2));
-  const fm=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{t:{value:0}},vertexShader:`attribute vec2 s;uniform float t;varying float a;void main(){float l=fract(t*.55+s.x);vec3 p=position;p.y+=l*(1.-l)*7.2;p.x+=cos(s.y)*l*.6;p.z+=sin(s.y)*l*.6;a=1.-l*.6;vec4 v=modelViewMatrix*vec4(p,1.);gl_PointSize=min(9.,75./-v.z);gl_Position=projectionMatrix*v;}`,fragmentShader:`varying float a;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(vec3(1.,.82,.66)*a*.42*smoothstep(.5,.1,d),1.);}`});const fo=new T.Points(fg,fm);fo.frustumCulled=false;S.add(fo);up.push(t=>fm.uniforms.t.value=t);
+  const fm=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{t:{value:0}},vertexShader:`attribute vec2 s;uniform float t;varying float a;void main(){float l=fract(t*.55+s.x);vec3 p=position;p.y+=l*(1.-l)*7.2;p.x+=cos(s.y)*l*.6;p.z+=sin(s.y)*l*.6;a=1.-l*.6;vec4 v=modelViewMatrix*vec4(p,1.);gl_PointSize=min(9.,75./-v.z);gl_Position=projectionMatrix*v;}`,fragmentShader:`varying float a;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(vec3(1.,.82,.66)*a*.42*smoothstep(.5,.1,d),1.);
+#include <tonemapping_fragment>
+#include <colorspace_fragment>
+}`});const fo=new T.Points(fg,fm);fo.frustumCulled=false;fo.userData.far=true;S.add(fo);up.push(t=>fm.uniforms.t.value=t);
   // Birds going home
-  const bg=new T.BufferGeometry();bg.setAttribute('position',new T.Float32BufferAttribute([0,0,.22,0,0,-.22,1,.0,-.1, 0,0,-.22,0,0,.22,-1,0,-.1],3));const BN=22,birds=new T.InstancedMesh(bg,new T.MeshBasicMaterial({color:0x1a1420,side:T.DoubleSide,fog:false}),BN),bo=new T.Object3D();birds.frustumCulled=false;S.add(birds);const bd=Array.from({length:BN},(_,i)=>({s:i%2?1:-1,o:Math.random()*8,x:(Math.random()-.5)*12,y:(Math.random()-.5)*5,z:Math.random()*16}));
+  const bg=new T.BufferGeometry();bg.setAttribute('position',new T.Float32BufferAttribute([0,0,.22,0,0,-.22,1,.0,-.1, 0,0,-.22,0,0,.22,-1,0,-.1],3));const BN=22,birds=new T.InstancedMesh(bg,new T.MeshBasicMaterial({color:0x1a1420,side:T.DoubleSide,fog:false}),BN),bo=new T.Object3D();birds.frustumCulled=false;birds.userData.far=true;S.add(birds);const bd=Array.from({length:BN},(_,i)=>({s:i%2?1:-1,o:Math.random()*8,x:(Math.random()-.5)*12,y:(Math.random()-.5)*5,z:Math.random()*16}));
   up.push(t=>{bd.forEach((b,i)=>{const z=30-((t*2.2+b.z+(b.s>0?50:0))%150);bo.position.set(b.s*(33+b.x),15+b.y+Math.sin(t*.4+b.o),z);bo.rotation.z=Math.sin(t*.5+b.o)*.15;const f=.45+.55*Math.abs(Math.sin(t*4+b.o));bo.scale.set(.55*f,.55,.55);bo.updateMatrix();birds.setMatrixAt(i,bo.matrix)});birds.instanceMatrix.needsUpdate=true});
   return(t,cam)=>{sky.position.copy(cam.position);sky.material.uniforms.t.value=t;up.forEach(f=>f(t))}}

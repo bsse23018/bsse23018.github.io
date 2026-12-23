@@ -25,7 +25,7 @@
 }
 :root{--night:#08161d;--marble:#f7efe3;--lamp:#ffbe73;--pad:clamp(20px,4.5vw,76px)}
 *{box-sizing:border-box;margin:0}body{background:var(--night);color:var(--marble);font:350 18px/1.55 Geologica,sans-serif}
-#gl,#ayat{position:fixed;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.4s}
+#gl,#ayat{position:fixed;inset:0;width:100%;height:100%;height:100lvh;display:block;opacity:0;transition:opacity 1.4s}
 .on #gl,.on #ayat{opacity:1}#ayat{pointer-events:none;z-index:1}
 a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}a:hover{color:var(--lamp)}a:focus-visible,button:focus-visible{outline:2px solid var(--lamp);outline-offset:4px;border-radius:2px}
 header{position:fixed;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;padding:26px var(--pad)}header:before{content:"";position:absolute;z-index:-1;inset:0 0 -40px;background:linear-gradient(rgba(5,15,20,.8),transparent);pointer-events:none}header a{text-decoration:none;font-weight:500}header nav{display:flex;gap:28px}
@@ -56,9 +56,9 @@ button,.btn{display:inline-block;margin-top:24px;font:560 calc(17px*var(--k,1))/
 @media(max-aspect-ratio:4/5){header{padding:20px var(--pad)}header nav{gap:14px}
 .t,.t.r{left:var(--pad);right:var(--pad);width:auto;max-width:620px;bottom:88px}
 .steps{left:var(--pad);bottom:20px;justify-content:flex-end}#back:not([hidden]){margin-right:auto}
-.t:before,.t.r:before{inset:calc(var(--up)*-1) -100vw -90px;background:linear-gradient(transparent,rgba(5,15,20,.88) 30%);-webkit-mask:none;mask:none}h2{margin-bottom:.3em}h3{margin-top:.9em}button,.btn{margin-top:16px}}
+.t:before,.t.r:before{inset:-64px -100vw -100px;background:linear-gradient(transparent,rgba(5,15,20,.86) 110px);-webkit-mask:none;mask:none}h2{margin-bottom:.3em}h3{margin-top:.9em}button,.btn{margin-top:16px}}
 @media(max-width:760px) and (max-aspect-ratio:4/5){body,.t{font-size:16px}
-.t{font-size:calc(16px*var(--k))}h3{font-size:calc(18px*var(--k,1))}html.gl .hero{width:auto;bottom:88px}}
+.t{font-size:calc(16px*var(--k))}h3{font-size:calc(18px*var(--k,1))}html.gl .hero{width:auto;bottom:88px}html.gl .hero:before{display:block}.acts{gap:10px}.acts>.btn,.acts>button{margin:0;padding:14px 15px;font-size:calc(16px*var(--k,1))}}
 @media(max-height:430px){header{padding-top:8px;padding-bottom:8px;font-size:14px}header nav{gap:16px}
 .steps{bottom:10px}
 .steps button{padding:8px 16px;font-size:14px}

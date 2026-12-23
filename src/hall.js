@@ -22,11 +22,15 @@ performance.mark('hall-start');
 const still=false;
 const FOG=0x0b1f29,BAY=8,END=-83.2;
 const texts=[...document.querySelectorAll('.t')],secs=[...document.querySelectorAll('section')];
-const R=new T.WebGLRenderer({canvas:document.getElementById('gl'),powerPreference:'high-performance'});
+// Phones and small tablets draw straight to the screen: no effects stage, so the same graphics chip can fill every pixel.
+// Fog and tone mapping then happen inside each material, in the same order as the effects stage does them.
+const lite=/[?&]lite\b/.test(location.search)||matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<900;
+if(lite){const c=T.ShaderChunk;c.tonemapping_fragment=c.fog_fragment.replace(/fogColor/g,'vec3(.0033,.0137,.0222)')+'\n'+c.tonemapping_fragment;c.fog_fragment=''}
+const R=new T.WebGLRenderer({canvas:document.getElementById('gl'),powerPreference:'high-performance',antialias:lite});
 R.debug.checkShaderErrors=import.meta.env.DEV;
 R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.12;
 await Promise.race([new Promise(r=>setTimeout(r,8000)),Promise.all([document.fonts.load('600 200px Geologica','Tayyab Nasir'),document.fonts.load('500 40px Geologica','a'),document.fonts.load('600 100px "Scheherazade New"','بِسْمِ ٱللَّهِ')]).catch(()=>{})]);
-const S=new T.Scene();S.background=new T.Color(FOG);S.fog=new T.Fog(FOG,12,74);
+const S=new T.Scene();S.background=new T.Color(lite?0x06141b:FOG);S.fog=new T.Fog(FOG,12,74);
 const cam=new T.PerspectiveCamera(42,1,.1,220);
 const mesh=(g,m,x=0,y=0,z=0,p=S)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);p.add(o);return o};
 const canvas=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=16;return t};
@@ -57,7 +61,7 @@ inst(cross,wall,crossZ.map(z=>M(0,0,z-.4)));inst(trim,marble,crossZ.map(z=>M(0,0
 const bays=[14,6,...crossZ.map(z=>z-4)].filter(z=>z>END);
 inst(side,wall,bays.flatMap(z=>[M(-CW/2-.7,0,z,Math.PI/2),M(CW/2+.0,0,z,Math.PI/2)]));
 inst(sTrim,marble,bays.flatMap(z=>[M(-CW/2,0,z,Math.PI/2),M(CW/2,0,z,-Math.PI/2)]));
-const roofT=Mu.mirror();roofT.repeat.set(2.4,26);const roof=mesh(new T.PlaneGeometry(CW,120),new T.MeshStandardMaterial({color:0x2a1710,roughness:.5,emissive:0xffffff,emissiveMap:roofT,emissiveIntensity:.85}),0,CH,-34);roof.rotation.x=Math.PI/2;
+const roofT=Mu.mirror();roofT.repeat.set(2.4,26);const roof=mesh(new T.PlaneGeometry(CW,120),new T.MeshStandardMaterial({color:0x2a1710,roughness:.5,emissive:0xffffff,emissiveMap:roofT,emissiveIntensity:.85}),0,CH,-34);roof.rotation.x=Math.PI/2;roof.userData.far=true;
 await breathe();if(!wanted())return;
 // Star lattice in the spandrels, the space between an arch and its frame.
 const spandrel=(w,spring,W,top)=>{const a=archPts(w+.3,spring,.3).slice(1,-1);return new T.ShapeGeometry(new T.Shape(v2([[-W/2,spring],...a,[W/2,spring],[W/2,top],[-W/2,top]])))};
@@ -114,10 +118,14 @@ float inlay=1.-smoothstep(.018,.018+aa*1.5,abs(s));float cen=1.-smoothstep(0.,aa
 float far=length(w-cameraPosition);float fine=1.-smoothstep(14.,40.,far);
 vec2 uv=u.xy/u.w;vec3 r=vec3(0.);float b=.0011;for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)r+=texture2D(tDiffuse,uv+vec2(float(i)*1.6+float(j)*.5,float(j)*3.6+float(i)*.7)*b).rgb;r/=9.;
 vec3 V=normalize(cameraPosition-w);float fr=.3+.6*pow(1.-V.y,3.);vec3 base=mix(vec3(.018,.034,.042),vec3(.16,.06,.035),cen*fine);base=mix(base,vec3(.30,.25,.19),max(inlay,grid*.5)*fine);
-vec3 col=base+min(r,vec3(2.))*fr*(1.-inlay*.35*fine);gl_FragColor=vec4(mix(col,vec3(.0033,.0137,.0222),smoothstep(30.,95.,far)*.6),1.);}`}});
+vec3 col=base+min(r,vec3(2.))*fr*(1.-inlay*.35*fine);gl_FragColor=vec4(mix(col,vec3(.0033,.0137,.0222),smoothstep(30.,95.,far)*.6),1.);
+#include <tonemapping_fragment>
+#include <colorspace_fragment>
+}`}});
 floor.rotation.x=-Math.PI/2;floor.position.set(0,0,-34);S.add(floor);
 // While the visitor stands still the reflection is kept, like a baked one, and refreshed now and then. It is drawn live as soon as anything moves.
-let rest=0;const mirrorNow=floor.onBeforeRender;floor.onBeforeRender=(...a)=>{if(rest%6===0)mirrorNow(...a)};
+// A phone refreshes it every second frame while walking.
+let rest=0,turn=0,lv=0;const mirrorNow=floor.onBeforeRender;floor.onBeforeRender=(...a)=>{if(rest%6===0&&!(lite&&turn++%(lv?2:4)))mirrorNow(...a)};
 
 // Light: cool dusk from outside, lamps within.
 S.add(new T.HemisphereLight(0x7fb4c6,0x4d3a38,1.0));
@@ -128,17 +136,18 @@ const lampZ=[-6,-14,-22,-30,-38,-46,-54,-62,-70,-78],lampAt=lampZ.map(z=>M(0,CH,
 const lampSet=[inst(mergeGeometries([new T.CylinderGeometry(.012,.012,2.1).translate(0,-1.05,0),new T.ConeGeometry(.24,.22,8).translate(0,-2.02,0),new T.TorusGeometry(.22,.02,6,16).rotateX(Math.PI/2).translate(0,-2.3,0)]),brass,lampAt),inst(new T.OctahedronGeometry(.2,1).translate(0,-2.3,0),lampM,lampAt)];
 const swing=t=>{lampZ.forEach((z,i)=>{const m=lampAt[i].makeRotationZ(Math.sin(t*.7+i*1.3)*.018).setPosition(0,CH,z);for(const o of lampSet)o.setMatrixAt(i,m)});for(const o of lampSet)o.instanceMatrix.needsUpdate=true};
 // Three real lights walk along the hall with the visitor; each moves on only while it is dark.
-const pool=[0,1,2].map(()=>{const l=new T.PointLight(0xffa85a,0,17,1.8);S.add(l);return l});
-const light=z=>{const c=(-6-(z-13))/16,b=Math.round(c);pool.forEach((_,k)=>{const n=b-1+k,l=pool[((n%3)+3)%3];l.position.set(0,CH-2.7,-6-n*16);l.intensity=n<-0||n>4?0:30*Math.min(1,Math.max(0,(1.5-Math.abs(n-c))*2.5))})};
+const pool=(lite?[0,1]:[0,1,2]).map(()=>{const l=new T.PointLight(0xffa85a,0,17,1.8);S.add(l);return l});
+const light=z=>{const c=(-6-(z-13))/16,N=pool.length,b=lite?Math.floor(c)+1:Math.round(c);pool.forEach((_,k)=>{const n=b-1+k,l=pool[((n%N)+N)%N];l.position.set(0,CH-2.7,-6-n*16);l.intensity=n<-0||n>4?0:30*Math.min(1,Math.max(0,((lite?1:1.5)-Math.abs(n-c))*2.5))})};
 const key=new T.PointLight(0xffd2a0,15,18,1.7);S.add(key);
 
 await breathe();if(!wanted())return;
 // Name, standing on the floor. The words part as you walk in.
+const NL=lite?8:16;
 function word(txt){const g=new T.Group();let w=0;const t=canvas(1400,460,(x,W,H)=>{x.font='600 330px Geologica,sans-serif';x.letterSpacing='-10px';w=x.measureText(txt).width;x.fillStyle='#fff';x.textBaseline='alphabetic';x.fillText(txt,20,330)});
   const geo=new T.PlaneGeometry(1400/200,460/200);geo.translate(700/200,(330-230)/200,0);
   const back=new T.MeshStandardMaterial({color:0xb4553a,roughness:.6,alphaMap:t,map:null,alphaTest:.5}),front=new T.MeshBasicMaterial({color:new T.Color(0xfff0dc).multiplyScalar(1.05),map:t,alphaTest:.45,fog:false});
   back.alphaMap=canvas(1400,460,(x)=>{x.fillStyle='#000';x.fillRect(0,0,1400,460);x.font='600 330px Geologica,sans-serif';x.letterSpacing='-10px';x.fillStyle='#fff';x.fillText(txt,20,330)});
-  const layers=new T.InstancedMesh(geo,back,16);for(let i=0;i<16;i++)layers.setMatrixAt(i,M(0,0,-(i+1)*.018));layers.frustumCulled=false;g.add(layers);mesh(geo,front,0,0,0,g).onBeforeRender=(r,q,c)=>front.color.set(0xfff0dc).multiplyScalar(c===cam?1.05:.3);g.w=(w+20)/200;S.add(g);return g}
+  const layers=new T.InstancedMesh(geo,back,NL);for(let i=0;i<NL;i++)layers.setMatrixAt(i,M(0,0,-(i+1)*.288/NL));layers.frustumCulled=false;g.add(layers);mesh(geo,front,0,0,0,g).onBeforeRender=(r,q,c)=>front.color.set(0xfff0dc).multiplyScalar(c===cam?1.05:.3);g.w=(w+20)/200;S.add(g);return g}
 const w1=word('TAYYAB'),w2=word('NASIR');
 
 await breathe();if(!wanted())return;
@@ -216,11 +225,16 @@ const dg=new T.BufferGeometry();dg.setAttribute('position',new T.BufferAttribute
 const dust=new T.Points(dg,new T.PointsMaterial({map:dot,color:0xffc98a,size:.045,transparent:true,opacity:.55,depthWrite:false,blending:T.AdditiveBlending}));S.add(dust);
 
 await breathe();if(!wanted())return;
+// On phones the glow around the lamps and the end window is a soft light picture instead of an effect.
+if(lite){scr.alphaToCoverage=true;const add=(size,k,pts)=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pts,3));const o=new T.Points(g,new T.PointsMaterial({map:halo,color:new T.Color(0xffa452).multiplyScalar(k),size,transparent:true,depthWrite:false,blending:T.AdditiveBlending,fog:false}));o.frustumCulled=false;o.layers.set(1);S.add(o)};
+  const halo=canvas(128,128,g=>{const s=g.createRadialGradient(64,64,0,64,64,64);for(const[a,b]of[[0,1],[.12,.55],[.3,.2],[.6,.05],[1,0]])s.addColorStop(a,`rgba(255,255,255,${b})`);g.fillStyle=s;g.fillRect(0,0,128,128)});add(2.6,.42,lampZ.flatMap(z=>[0,CH-2.3,z+.25]));cam.layers.enable(1);
+  // Birds, fountains, leaves and the far garden are too small to see in the floor.
+  S.traverse(o=>{if(o.userData.far)o.layers.set(1)})}
 // Post.
-const comp=new EffectComposer(R,new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,samples:2}));comp.addPass(new RenderPass(S,cam));const bloom=new UnrealBloomPass(new T.Vector2(4,4),.42,.6,.95);// The glow is soft, so it is worked out at a little over half size.
-{const f=bloom.setSize.bind(bloom);bloom.setSize=(w,h)=>f(w*.55,h*.55)}comp.addPass(bloom);comp.addPass(new OutputPass());
+const comp=lite?null:new EffectComposer(R,new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,samples:2}));const bloom=lite?null:new UnrealBloomPass(new T.Vector2(4,4),.42,.6,.95);// The glow is soft, so it is worked out at a little over half size.
+if(!lite){comp.addPass(new RenderPass(S,cam));const f=bloom.setSize.bind(bloom);bloom.setSize=(w,h)=>f(w*.55,h*.55);comp.addPass(bloom);comp.addPass(new OutputPass())}
 // Matte surfaces do not need the full physical shader.
-{const done=new Map(),lam=m=>{if(!m.isMeshStandardMaterial||m.metalness>.05||m.transparent)return m;if(!done.has(m))done.set(m,new T.MeshLambertMaterial({map:m.map,color:m.color,emissive:m.emissive,emissiveMap:m.emissiveMap,emissiveIntensity:m.emissiveIntensity,alphaMap:m.alphaMap,alphaTest:m.alphaTest,alphaToCoverage:m.alphaToCoverage,side:m.side,vertexColors:m.vertexColors,fog:m.fog}));return done.get(m)};S.traverse(o=>{if(o.isMesh)o.material=Array.isArray(o.material)?o.material.map(lam):lam(o.material)})}
+{const done=new Map(),lam=m=>{if(!m.isMeshStandardMaterial||m.metalness>.05||m.transparent&&!lite)return m;if(!done.has(m))done.set(m,new T.MeshLambertMaterial({map:m.map,color:m.color,emissive:m.emissive,emissiveMap:m.emissiveMap,emissiveIntensity:m.emissiveIntensity,alphaMap:m.alphaMap,alphaTest:m.alphaTest,alphaToCoverage:m.alphaToCoverage,transparent:m.transparent,opacity:m.opacity,depthWrite:m.depthWrite,side:m.side,vertexColors:m.vertexColors,fog:m.fog}));return done.get(m)};S.traverse(o=>{if(o.isMesh)o.material=Array.isArray(o.material)?o.material.map(lam):lam(o.material)})}
 await breathe();if(!wanted())return;
 // Still parts of an exhibit that share a material become one shape, so each is drawn in a single go.
 const fuse=root=>{root.updateMatrixWorld(true);const back=root.matrixWorld.clone().invert(),by=new Map();root.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh&&!Array.isArray(o.material)&&!o.material.transparent&&Object.keys(o.geometry.attributes).sort().join()==='normal,position,uv')by.set(o.material,[...(by.get(o.material)||[]),o])});
@@ -233,16 +247,23 @@ const stops=()=>port?[[11.6,0,0,2.35],[-4.7,1.2,1,2.55],[-20.7,-1.2,-1.2,2.55],[
 // out for this screen, and the text (with its dark backing) shrinks until it stays clear of it.
 const probe=new T.PerspectiveCamera(),pt=new T.Vector3();
 function fit(){const st=stops();texts.forEach((el,i)=>{if(!i)return;const[z,x,lx,ly]=st[i];probe.copy(cam);probe.position.set(x,1.72,z);probe.lookAt(lx,ly,z-7);probe.updateMatrixWorld();
-  const at=i<5?Q[i].at+.2:END-.36,low=i<5?LY-LH/2-.05:1.6,hw=i<5?LW/2:2.2,ys=[-hw,hw].map(X=>{pt.set(X,low,at).project(probe);return(1-pt.y)/2*H}),line=i===5&&!port?H*.12:Math.max(...ys),pad=parseFloat(getComputedStyle(el).bottom)||0,room=H-pad-line-18;
-  let k=1;el.style.setProperty('--k',k);while(k>.66&&el.offsetHeight>room)el.style.setProperty('--k',k=+(k-.03).toFixed(2));el.style.setProperty('--up',Math.round(Math.max(0,Math.min(H*.2,H-pad-el.offsetHeight-line-4)))+'px')})}
+  const at=i<5?Q[i].at+.2:END-.36,low=i<5?LY-LH/2-.05:1.6,hw=i<5?LW/2:2.2,ys=[-hw,hw].map(X=>{pt.set(X,low,at).project(probe);return(1-pt.y)/2*H}),line=i===5&&!port?H*.12:Math.max(...ys),pad=parseFloat(getComputedStyle(el).bottom)||0,room=seen-pad-line-18;
+  // Upright phones: the text also gives way a little to keep the exhibit's stand in view.
+  let foot=0;if(port&&i<5){pt.set([0,X0,X1,X2,X3][i].position.x,.3,[0,X0,X1,X2,X3][i].position.z+.6).project(probe);foot=H-pad-(1-pt.y)/2*H-(H-seen)}
+  let k=1;el.style.setProperty('--k',k);while(k>.66&&el.offsetHeight>room||foot&&k>.89&&el.offsetHeight>foot)el.style.setProperty('--k',k=+(k-.03).toFixed(2));el.style.setProperty('--up',Math.round(Math.max(0,Math.min(port?0:H*.2,seen-pad-el.offsetHeight-line-4)))+'px')})}
 // Sharpness. "best" is used whenever the visitor stands still; "pace" is the sharpest level this machine can walk at.
-let W,H,port;const best=Math.min(devicePixelRatio||1,2),pace=[.75,.87,1,1.25,1.5].filter(v=>v<best).concat(Math.min(best,1.5)).filter((v,i,a)=>a.indexOf(v)===i);
-let ceil=pace.length-1,lv=pace.findLastIndex(v=>v<=(innerWidth<800?1.5:1.25)),sharp=false;
+let W,H,port;const best=Math.min(devicePixelRatio||1,2),pace=(lite?[1.1,1.3,1.5,1.75]:[.75,.87,1,1.25,1.5]).filter(v=>v<best).concat(lite?best:Math.min(best,1.5)).filter((v,i,a)=>a.indexOf(v)===i);
+let ceil=pace.length-1,sharp=false;lv=lite?pace.length-1:pace.findLastIndex(v=>v<=1.25);
+// Phones never go below 1.1, and a steady 28 frames a second is enough for them: a sharp hall matters more there than a faster one.
+const long=lite?36:23,name=lite?'pace-phone':'pace';
 // A device that had to walk at a lower level starts there next time, and may still climb.
-const memo=v=>{try{return v?localStorage.setItem('pace',v):+localStorage.getItem('pace')}catch{return 0}};
-if(memo())lv=Math.min(lv,Math.max(0,pace.findLastIndex(v=>v<=memo())));let dpr=pace[lv];
-const res=()=>{R.setPixelRatio(dpr);R.setSize(W,H,false);comp._pixelRatio=dpr;comp.setSize(W,H)};
-function size(){W=innerWidth;H=innerHeight;port=W/H<.8;X0.position.x=port?1.8:2.35;X0.scale.setScalar(port?.76:.88);X2.position.x=port?1.42:1.75;X2.scale.setScalar(port?.88:1.12);res();cam.aspect=W/H;cam.fov=port?58:42;port?cam.setViewOffset(W,H,0,H*.2,W,H):cam.clearViewOffset();cam.updateProjectionMatrix();words.size(W,H);fit()}
+const memo=v=>{try{return v?localStorage.setItem(name,v):+localStorage.getItem(name)}catch{return 0}};
+if(memo())lv=Math.min(lv,Math.max(0,pace.findLastIndex(v=>v<=memo()+.001)));let dpr=pace[lv];
+const res=()=>{R.setPixelRatio(dpr);R.setSize(W,H,false);if(comp){comp._pixelRatio=dpr;comp.setSize(W,H)}};
+// Phones: the picture is as tall as the screen without the address bar, so the bar sliding away changes nothing.
+// "seen" is the shortest view so far; text is fitted to that, so it never meets an ayah.
+let seen=0;const gl=R.domElement;
+function size(){W=innerWidth;H=lite?Math.max(innerHeight,gl.clientHeight):innerHeight;seen=lite?Math.min(seen||1e5,innerHeight):H;port=W/H<.8;X0.position.x=port?1.8:2.35;X0.scale.setScalar(port?.76:.88);X2.position.x=port?1.42:1.75;X2.scale.setScalar(port?.88:1.12);res();cam.aspect=W/H;cam.fov=port?58:42;port?cam.setViewOffset(W,H,0,H*.2,W,H):cam.clearViewOffset();cam.updateProjectionMatrix();words.size(W,H);fit()}
 size();
 
 let walk=null,lin=0,test;
@@ -268,7 +289,7 @@ function frame(dt,t){
   if(!still){garden(t,cam);swing(t);dust.position.y=Math.sin(t*.14)*.35;dust.position.x=Math.sin(t*.1)*.4}
   petals(dt,t,cam,test??pv,mix(.1,-.03,Math.min(1,Math.max(0,p-4))));
   if(still)garden(0,cam);texts.forEach((el,i)=>{const d=Math.abs(p-i),a=Math.max(0,1-Math.max(0,d-.12)/.2);el.style.opacity=a;el.style.pointerEvents=a>.5?'auto':'none'});
-  comp.render();words.draw(cam)}
+  comp?comp.render():R.render(S,cam);words.draw(cam)}
 // Next, Back, menu links and the arrow keys glide from stop to stop. Scrolling takes over at any moment.
 const names=['Start','AUREX award','EduStream','Tayyab Chat','Experience','Contact'],nx=document.getElementById('next'),bk=document.getElementById('back');let shown=-1;
 const top=i=>i>=5?document.documentElement.scrollHeight-innerHeight:secs[i].offsetTop,here=()=>walk?walk.to:Math.round(target());
@@ -282,9 +303,9 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',
 // Every section stays readable to screen readers. Tabbing to a link in another section walks there.
 texts.forEach((el,i)=>el.addEventListener('focusin',()=>{if(wanted()&&i!==here())go(i)}));
 // Turning a phone or resizing the window keeps the visitor at the same place in the hall.
-let wide=innerWidth;addEventListener('resize',()=>{if(!wanted())return;size();if(innerWidth!==wide){wide=innerWidth;scrollTo(0,yOf(walk?walk.to:p));if(walk){p=walk.to;pv=0;walk=null}}});
+let wide=innerWidth;addEventListener('resize',()=>{if(!wanted())return;if(lite&&innerWidth===wide&&gl.clientHeight===H){if(innerHeight<seen){seen=innerHeight;fit()}return}seen=0;size();if(innerWidth!==wide){wide=innerWidth;scrollTo(0,yOf(walk?walk.to:p));if(walk){p=walk.to;pv=0;walk=null}}});
 // Resolution moves in small steps to the sharpest level that still walks smoothly here. A level that proved too heavy is not tried again.
-let last=0,slow=0,n=0,good=0,quiet=0,odd=false,stir=0;addEventListener('pointermove',()=>{stir=performance.now()},{passive:true});
+let since=performance.now(),sum=0,last=0,slow=0,n=0,good=0,quiet=0,odd=false,stir=0;addEventListener('pointermove',()=>{stir=performance.now()},{passive:true});
 function loop(t){if(!wanted())return;requestAnimationFrame(loop);
   // When the visitor stands still, only lamps, dust and sky move. Every second frame is enough, and saves battery.
   const calm=!walk&&Math.abs(pv)<.002&&Math.abs(target()-p)<.002&&!petals.stats.air&&pulse<=0&&Math.abs(p-2)>.3&&t-stir>1500&&t>4000;
@@ -292,21 +313,22 @@ function loop(t){if(!wanted())return;requestAnimationFrame(loop);
   rest=calm?rest+1:0;
   const d=t-last,dt=Math.min(.05,d/1000),settled=!walk&&Math.abs(pv)<.002&&Math.abs(target()-p)<.002&&!petals.stats.air;
   quiet=settled?quiet+d:0;const want=settled&&quiet>500&&t>4000;
-  if(want!==sharp){sharp=want;n=slow=0;const v=sharp?best:pace[lv];if(v!==dpr){dpr=v;res()}}
-  else if(last&&!sharp&&document.visibilityState==='visible'&&t>2500&&d<200&&++n>8){if(d>23)slow++;if(n>=53){
-    if(slow>18&&lv>0){ceil=--lv;good=0;dpr=pace[lv];memo(dpr);res()}else if(slow<3&&lv<ceil&&++good>=2){lv++;good=0;dpr=pace[lv];memo(dpr);res()}else if(slow>=3)good=0;n=slow=0}}
+  if(want!==sharp){sharp=want;n=slow=sum=0;const v=sharp?best:pace[lv];if(v!==dpr){dpr=v;res()}}
+  else if(last&&!sharp&&document.visibilityState==='visible'&&t>2500&&t-since>2500&&d<(lite?1500:200)&&++n>8){sum+=d;if(d>long)slow++;if(n>=(lite?28:53)){
+    if(slow>(lite?9:18)&&lv>0){ceil=lv=lite&&sum>1200?0:lv-1;good=0;dpr=pace[lv];memo(dpr);res()}else if(slow<3&&lv<ceil&&++good>=2){lv++;good=0;dpr=pace[lv];memo(dpr);res()}else if(slow>=3)good=0;n=slow=sum=0}}
   last=t;frame(dt,t/1000);signs()}
 performance.mark('hall-built');
 // Prepare every shader before showing anything, so neither the opening nor the walk stutters.
-const post=new T.Scene();for(const m of[bloom.materialHighPassFilter,...bloom.separableBlurMaterials,bloom.compositeMaterial,bloom.blendMaterial,bloom.basic])post.add(new T.Mesh(new T.PlaneGeometry(),m));
-R.setRenderTarget(comp.readBuffer);const ready=[R.compileAsync(S,cam),R.compileAsync(post,cam)];R.setRenderTarget(null);await Promise.all(ready);
+const post=new T.Scene();if(bloom)for(const m of[bloom.materialHighPassFilter,...bloom.separableBlurMaterials,bloom.compositeMaterial,bloom.blendMaterial,bloom.basic])post.add(new T.Mesh(new T.PlaneGeometry(),m));
+// On phones the hall is drawn twice in different ways, to the floor's mirror and to the screen, and each needs its own shaders.
+R.setRenderTarget(comp?comp.readBuffer:floor.getRenderTarget());const ready=[R.compileAsync(S,cam)];if(comp)ready.push(R.compileAsync(post,cam));R.setRenderTarget(null);if(lite)ready.push(R.compileAsync(S,cam));await Promise.all(ready);
 for(const q of R.info.programs){q.getUniforms();q.getAttributes();await breathe()}performance.mark('hall-shaders');
 // Send the pictures and patterns to the graphics card one at a time.
 const maps=new Set();S.traverse(o=>{for(const m of[o.material].flat())for(const k of['map','emissiveMap','alphaMap'])if(m?.[k]?.image)maps.add(m[k])});
-for(const m of maps){R.initTexture(m);await breathe()}performance.mark('hall-textures');
+for(const m of maps){if(lite)m.anisotropy=4;R.initTexture(m);await breathe()}performance.mark('hall-textures');
 if(!wanted())return;
 frame(0,0);document.documentElement.classList.add('on');performance.mark('hall-open');requestAnimationFrame(loop);
 full(F0map,aurex).then(()=>full(F3map,portrait));
 // Checks in development use this to jump to a stop.
-if(import.meta.env.DEV)Object.assign(window,{__petals:petals,__words:words,__cam:cam,__go:(i,wind)=>{test=wind;const f=Math.floor(i),a=secs[f].offsetTop;scrollTo(0,i===5?1e6:a+(i-f)*secs[f].offsetHeight);p=target();pv=0;for(let k=0;k<40;k++)frame(.03,k*.03);return[p,R.info.render.calls,dpr]}});
+if(import.meta.env.DEV)Object.assign(window,{__lv:()=>[dpr,lv,ceil,pace,sharp],__res:v=>{dpr=v;res()},__frame:frame,__gl:R,__S:S,__at:v=>{const f=Math.min(4,Math.floor(v));scrollTo(0,yOf(v));p=v;pv=0;walk=null},__petals:petals,__words:words,__cam:cam,__go:(i,wind)=>{test=wind;const f=Math.floor(i),a=secs[f].offsetTop;scrollTo(0,i===5?1e6:a+(i-f)*secs[f].offsetHeight);p=target();pv=0;for(let k=0;k<40;k++)frame(.03,k*.03);return[p,R.info.render.calls,dpr]}});
 }

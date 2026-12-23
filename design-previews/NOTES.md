@@ -109,3 +109,6 @@ Design ideas not done yet:
 - Sharpness: standing still uses the screen's full resolution (up to 2x). Walking uses the sharpest level the device can keep smooth, can climb back up, and is remembered for the next visit.
 - `vite.config.js` also writes `sw.js`, which keeps the site's files on the visitor's device. The page itself is always fetched fresh, so a new deploy shows at once.
 - Computers without a graphics card start on the plain page, with a button into the hall.
+
+## Phones
+Touch screens under 900 px draw the hall straight to the screen (`lite` in `src/hall.js`): full screen pixels when standing still, never below 1.1 while walking, painted lamp glow instead of the bloom effect, two moving lamp lights instead of three. Add `?lite` to the address to see that version on a computer. Reason: on a Samsung A12s the first version dropped to 0.75 and looked blurred.
