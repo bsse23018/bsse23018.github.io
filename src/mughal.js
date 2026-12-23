@@ -128,7 +128,7 @@ export function garden(S,still){const up=[];const m4=(x,y,z,s=1,sy=s)=>new T.Mat
 #include <colorspace_fragment>
 }`}));sky.renderOrder=10;S.add(sky);
   // Crescent and star, high on the left side
-  const moon=new T.Mesh(new T.PlaneGeometry(9,9),new T.MeshBasicMaterial({map:tex(256,256,g=>{g.fillStyle='#fff6df';g.beginPath();g.arc(128,128,70,0,7);g.fill();g.globalCompositeOperation='destination-out';g.beginPath();g.arc(156,112,62,0,7);g.fill()}),transparent:true,fog:false,depthWrite:false}));moon.material.color.setScalar(1.5);moon.position.set(-104,46,-96);moon.lookAt(0,2,-20);S.add(moon);
+  const moon=new T.Mesh(new T.PlaneGeometry(9,9),new T.MeshBasicMaterial({map:tex(256,256,g=>{g.fillStyle='#fff6df';g.beginPath();g.arc(128,128,70,0,7);g.fill();g.globalCompositeOperation='destination-out';g.beginPath();g.arc(156,112,62,0,7);g.fill()}),transparent:true,fog:false,depthWrite:false}));moon.material.color.setScalar(1.5);moon.position.set(-104,46,-112);moon.lookAt(0,2,-20);S.add(moon);
   const lam=(c,e=0)=>new T.MeshLambertMaterial({color:c,emissive:e,fog:false});
   const lawn=lam(0x27503a,0x07130f),stoneM=lam(0xb8694c,0x2a100c),white=lam(0xf0ddd0,0x3a2430),dark=lam(0x1d3f30,0x060f0d),pathM=lam(0xc79a7c,0x2c1712);
   const lit=new T.MeshBasicMaterial({color:new T.Color(0xffb35c).multiplyScalar(1.5),fog:false});
@@ -144,14 +144,14 @@ export function garden(S,still){const up=[];const m4=(x,y,z,s=1,sy=s)=>new T.Mat
   const fA=new T.MeshBasicMaterial({map:face(36,7,9),fog:false}),fB=new T.MeshBasicMaterial({map:face(10.5,11,1),fog:false});fA.color.setScalar(.72);fB.color.setScalar(.85);const wg=mrg(W),sg=mrg(St);
   // Both sides of the hall share every outdoor shape: each is stored once and drawn everywhere in one go.
   const I=(g,m,a)=>{const o=new T.InstancedMesh(g,m,a.length);a.forEach((x,i)=>o.setMatrixAt(i,x));o.frustumCulled=false;o.userData.far=true;S.add(o)};
-  const mosques=[[1,-18],[-1,-34],[1,-74],[-1,-92]].map(([s,z])=>new T.Matrix4().makeRotationY(-s*Math.PI/2).setPosition(s*50,-.6,z));
+  const mosques=[[1,-18],[-1,-34],[1,-78],[-1,-108]].map(([s,z])=>new T.Matrix4().makeRotationY(-s*Math.PI/2).setPosition(s*50,-.6,z));
   I(wg,white,mosques);I(sg,stoneM,mosques);I(put(new T.PlaneGeometry(37,7),0,3.9,4.03),fA,mosques);I(put(new T.PlaneGeometry(10.8,10.8),0,5.7,4.75),fB,mosques);
   const[cw,cs]=chh(1.5,2.7),tr=[],ch=[],cz=[];
   const cyp=new T.LatheGeometry([[0,0],[.12,0],[.13,.5],[.62,.9],[.8,2],[.66,3.7],[.36,5.2],[0,6.5]].map(a=>new T.Vector2(...a)),9);{const p=cyp.attributes.position;for(let i=0;i<p.count;i++){const k=1+(Math.sin(i*12.9)*.12);p.setXYZ(i,p.getX(i)*k,p.getY(i),p.getZ(i)*k)}cyp.computeVertexNormals()}
   const flat=(w,h)=>new T.PlaneGeometry(w,h).rotateX(-Math.PI/2),lawns=[],water=[],paths=[];
-  for(const s of[1,-1]){const q=(g,list,x,y,z)=>list.push(put(g,s*x,y,z));q(flat(150,260),lawns,81,-.62,-34);
-    q(flat(7,220),water,16.5,-.52,-34);for(const x of[12.4,20.6])q(new T.BoxGeometry(1.1,.22,220),paths,x,-.5,-34);for(let z=6;z>-100;z-=32){q(flat(26,5),water,33,-.52,z-6);for(const d of[-3,3])q(new T.BoxGeometry(26,.22,.9),paths,33,-.5,z-6+d)}
-    for(let z=6;z>-104;z-=8){tr.push(m4(s*10.4,-.6,z,.62+Math.random()*.12,.66+Math.random()*.1));tr.push(m4(s*23,-.6,z+4,1+Math.random()*.2,1.05+Math.random()*.25))}for(let z=2;z>-110;z-=16)ch.push(m4(s*(28),-.6,z,1.05));for(let z=2;z>-100;z-=8)cz.push([s*16.5,z-2])}
+  for(const s of[1,-1]){const q=(g,list,x,y,z)=>list.push(put(g,s*x,y,z));q(flat(150,290),lawns,81,-.62,-46);
+    q(flat(7,250),water,16.5,-.52,-46);for(const x of[12.4,20.6])q(new T.BoxGeometry(1.1,.22,250),paths,x,-.5,-46);for(let z=6;z>-124;z-=32){q(flat(26,5),water,33,-.52,z-6);for(const d of[-3,3])q(new T.BoxGeometry(26,.22,.9),paths,33,-.5,z-6+d)}
+    for(let z=6;z>-120;z-=8){tr.push(m4(s*10.4,-.6,z,.62+Math.random()*.12,.66+Math.random()*.1));tr.push(m4(s*23,-.6,z+4,1+Math.random()*.2,1.05+Math.random()*.25))}for(let z=2;z>-126;z-=16)ch.push(m4(s*(28),-.6,z,1.05));for(let z=2;z>-116;z-=8)cz.push([s*16.5,z-2])}
   const wt=new T.ShaderMaterial({fog:false,uniforms:{t:{value:0}},vertexShader:`varying vec3 w;void main(){w=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}`,fragmentShader:`varying vec3 w;uniform float t;void main(){vec3 v=normalize(w-cameraPosition);float r=sin(w.x*3.1+t*1.1+sin(w.z*1.7))*.5+sin(w.z*4.3-t*.9+sin(w.x*2.3))*.5;float y=-v.y+r*.035;vec3 c=mix(vec3(1.1,.45,.2),vec3(.5,.24,.27),smoothstep(.0,.12,y));c=mix(c,vec3(.03,.12,.2),smoothstep(.08,.42,y));c+=pow(max(0.,r),9.)*vec3(.7,.45,.25);gl_FragColor=vec4(c*.85,1.);
 #include <tonemapping_fragment>
 #include <colorspace_fragment>
