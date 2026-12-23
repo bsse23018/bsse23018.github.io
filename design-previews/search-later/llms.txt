@@ -1,0 +1,20 @@
+# Tayyab Nasir
+
+> Tayyab Nasir is a software engineer in Lahore, Pakistan, building cloud backends and mobile apps with AWS, Flutter and Firebase. Open to remote and contract work.
+
+## Work
+
+- AUREX '26: first of 45 teams at Bahria University's national web development competition, with the team [Coders Den](https://codersden.dev). A full-stack Smart City platform.
+- EduStream: a video learning platform. Uploads wait in an Amazon SQS queue while EC2 workers process them.
+- [Tayyab Chat](https://tayyab-chat.web.app/): one message reaches web, iPhone and Android, using Firestore streams and Cloud Functions.
+
+## Experience
+
+- Teaching Assistant, Information Technology University, since February 2026
+- Flutter Development Intern, Granjur Technologies, June to August 2025
+
+## Links
+
+- [Resume](https://tayyabnasir.me/resume.pdf)
+- [LinkedIn](https://www.linkedin.com/in/muhammad-tayyab-41a0b6213)
+- [GitHub](https://github.com/MuhammadTayyabNasir)

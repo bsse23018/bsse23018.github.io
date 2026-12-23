@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tayyab Nasir, software engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@600&family=Geologica:wght@300..700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script>
+<style>
+:root{--night:#08161d;--marble:#f7efe3;--lamp:#ffbe73;--pad:clamp(20px,4.5vw,76px)}
+*{box-sizing:border-box;margin:0}body{background:var(--night);color:var(--marble);font:350 18px/1.55 Geologica,sans-serif}
+#gl,#ayat{position:fixed;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.4s}.on #gl,.on #ayat{opacity:1}#ayat{pointer-events:none;z-index:1}
+a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}a:hover{color:var(--lamp)}a:focus-visible,button:focus-visible{outline:2px solid var(--lamp);outline-offset:4px;border-radius:2px}
+header{position:fixed;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;padding:26px var(--pad)}header:before{content:"";position:absolute;z-index:-1;inset:0 0 -40px;background:linear-gradient(rgba(5,15,20,.8),transparent);pointer-events:none}header a{text-decoration:none;font-weight:500}header nav{display:flex;gap:28px}
+main{position:relative;z-index:2}section{height:170vh;position:relative}section:last-child{height:100vh}
+.t{--k:1;--up:0px;position:fixed;opacity:0;visibility:hidden;left:var(--pad);bottom:clamp(70px,12.5vh,110px);width:min(440px,42vw);font-size:calc(18px*var(--k))}.t.r{left:auto;right:var(--pad)}.t:not(.hero){text-shadow:0 1px 10px rgba(5,15,20,.9)}.t button,.t .btn{text-shadow:none}
+.t:before{content:"";position:absolute;z-index:-1;inset:calc(var(--up)*-1) -14vw -90px calc(var(--pad)*-1);background:linear-gradient(270deg,transparent,rgba(5,15,20,.84) 16vw);-webkit-mask:linear-gradient(transparent,#000 min(150px,calc(var(--up) + 70px)));mask:linear-gradient(transparent,#000 min(150px,calc(var(--up) + 70px)));pointer-events:none}
+html .gl .hero{bottom:5vh;width:min(680px,60vw);text-shadow:0 0 18px #08161d,0 0 6px #08161d}html .hero:before{display:none}.gl .hero h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}h1{font-size:12vw;line-height:1}
+h2{font-weight:560;font-size:calc(clamp(32px,3.7vw,60px)*var(--k,1));line-height:1.06;letter-spacing:-.03em;margin-bottom:.42em;text-wrap:balance}
+h3{font-weight:560;font-size:calc(21px*var(--k,1));margin-top:1.15em;line-height:1.3}.t p+p{margin-top:.8em}.lead{font-size:calc(clamp(20px,1.7vw,27px)*var(--k,1));line-height:1.4}
+button,.btn{display:inline-block;margin-top:24px;font:560 calc(17px*var(--k,1))/1 Geologica,sans-serif;color:#1d0f08;background:var(--lamp);border:0;border-radius:3px;padding:16px 22px;cursor:pointer;text-decoration:none}button:hover,.btn:hover{background:var(--marble);color:#1d0f08}button:active{transform:translateY(1px)}
+.ghost{background:rgba(8,22,29,.6);color:var(--marble);box-shadow:inset 0 0 0 1.5px var(--lamp)}.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.acts>*{margin:0}
+
+.steps{position:fixed;z-index:4;right:var(--pad);bottom:clamp(12px,2.9vh,26px);display:flex;gap:12px}.steps button{margin:0;padding:13px 20px}.steps [hidden]{display:none}
+.t.r:before{inset:calc(var(--up)*-1) calc(var(--pad)*-1) -90px -14vw;background:linear-gradient(90deg,transparent,rgba(5,15,20,.88) 16vw)}
+.end{width:min(620px,46vw)}.end nav{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin-top:8px}.end .btn{margin:0}
+@media(max-aspect-ratio:4/5){header{padding:20px var(--pad)}header nav{gap:14px}.t,.t.r{left:var(--pad);right:var(--pad);width:auto;max-width:620px;bottom:88px}.steps{left:var(--pad);bottom:20px;justify-content:flex-end}#back:not([hidden]){margin-right:auto}.t:before,.t.r:before{inset:calc(var(--up)*-1) -100vw -90px;background:linear-gradient(transparent,rgba(5,15,20,.88) 30%);-webkit-mask:none;mask:none}h2{margin-bottom:.3em}h3{margin-top:.9em}button,.btn{margin-top:16px}}
+@media(max-width:760px) and (max-aspect-ratio:4/5){body,.t{font-size:16px}.t{font-size:calc(16px*var(--k))}h3{font-size:calc(18px*var(--k,1))}html .gl .hero{width:auto;bottom:88px}}
+@media(max-height:430px){header{padding-top:8px;padding-bottom:8px;font-size:14px}header nav{gap:16px}.steps{bottom:10px}.steps button{padding:8px 16px;font-size:14px}.t:not(.hero){bottom:56px;line-height:1.38}.t:not(.hero):not(.end){width:min(440px,47vw)}.t h2{margin-bottom:.25em}.t h3{margin-top:.55em}.t p{margin-bottom:.45em}}
+</style></head><body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="ayat" aria-hidden="true"></canvas>
+<header><a href="#top">Tayyab Nasir</a><nav><a class="w" href="#work">Work</a><a href="../public/resume.pdf">Resume</a><a href="#contact">Contact</a></nav></header>
+<main>
+<section id="top"><div class="t hero"><h1>Tayyab Nasir</h1><p class="lead">Software engineer in Lahore. I build cloud backends and mobile apps that hold up under heavy traffic.</p></div></section>
+<section id="work"><div class="t"><h2>First of 45 teams at AUREX ’26</h2><p>With <a href="https://codersden.dev">Coders Den</a>, I built and deployed a full-stack Smart City platform at Bahria University’s national web development competition.</p></div></section>
+<section><div class="t r"><h2>EduStream</h2><p>A video learning platform that stays up when a whole class uploads at once. Uploads wait in an Amazon SQS queue while EC2 workers process them.</p><p>API blocking time fell by 85%.</p><p>Each block here is one video in the queue.</p></div></section>
+<section><div class="t"><h2>Tayyab Chat</h2><p>One message reaches web, iPhone and Android in under 100 ms, using Firestore streams and Cloud Functions.</p><div class="acts"><a class="btn" href="https://tayyab-chat.web.app/">Open the app</a><button id="msg" class="ghost">Simulate a message</button></div></div></section>
+<section><div class="t r"><h2>Experience</h2><h3>Teaching Assistant</h3><p>Information Technology University, since February 2026. I moved programming labs to GitHub Classroom and built the automated tests that grade them.</p><h3>Flutter Development Intern</h3><p>Granjur Technologies, June to August 2025. I built mobile interfaces with a team of ten developers. <a href="../public/tayyab-nasir-flutter-internship-certificate.webp">See the certificate</a></p></div></section>
+<section id="contact"><div class="t end"><h2>Let’s build something that lasts</h2><p class="lead" style="margin-bottom:26px">I’m open to remote and contract work.</p><nav aria-label="Contact"><a class="btn" href="mailto:muhammadtayyab35201@gmail.com">Email me</a><a href="https://www.linkedin.com/in/muhammad-tayyab-41a0b6213">LinkedIn</a><a href="https://github.com/MuhammadTayyabNasir">GitHub</a></nav></div></section>
+</main><nav class="steps" aria-label="Walk through the hall"><button id="back" class="ghost" hidden>Back</button><button id="next">Walk in</button></nav><script type="module" src="e-arcade.js"></script></body></html>

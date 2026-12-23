@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A Rush: Tayyab Nasir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#cfe0f3;--ink:#13235b;--hot:#f0401f;--ok:#087a55;--white:#fff;--pad:clamp(18px,3.5vw,56px)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--sky);color:var(--ink);font:450 18px/1.5 Anybody,sans-serif;font-stretch:100%}
+a{color:inherit;text-underline-offset:.2em}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.top{display:flex;justify-content:space-between;gap:20px;padding:20px var(--pad);font-weight:600}.top div{display:flex;gap:24px}
+.hero{min-height:100svh;display:flex;flex-direction:column}
+h1{padding:1.5vh var(--pad) 0;font-size:min(6.15vw,15vh);line-height:.94;font-weight:850;letter-spacing:-.02em}
+h1 span{display:block;white-space:nowrap;font-variation-settings:'wdth' var(--w,132);letter-spacing:var(--ls,-.02em)}
+h1 br{display:none}.stage{position:relative;flex:1;min-height:300px;margin-top:10px}canvas{position:absolute;inset:0;width:100%;height:100%}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;padding:16px var(--pad) 84px}
+button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:6px;padding:14px 22px;background:var(--hot);color:#fff}button:active{transform:translateY(2px)}
+.ctl label{display:flex;gap:10px;align-items:center;font-weight:650;cursor:pointer}
+.ctl input{appearance:none;width:52px;height:28px;border-radius:14px;background:var(--hot);position:relative;cursor:pointer;transition:background .2s}
+.ctl input:after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;left:3px;top:3px;transition:left .2s}.ctl input:checked{background:var(--ok)}.ctl input:checked:after{left:27px}
+#read{margin-left:auto;font-variant-numeric:tabular-nums;text-align:right}
+section{padding:clamp(60px,9vw,130px) var(--pad)}h2{font-size:clamp(38px,6.4vw,100px);line-height:.95;font-weight:820;font-stretch:125%;letter-spacing:-.02em;max-width:14ch}
+p{max-width:58ch}.cols{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,5vw,80px);margin-top:34px;align-items:start}
+.cols img{width:100%;display:block}.cols p+p{margin-top:1em}
+.edu{background:var(--white)}.chat{background:var(--ink);color:#fff}.chat a{color:#fff}
+.dev{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.dev div{background:#fff;color:var(--ink);min-height:230px;padding:14px;border-radius:14px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;overflow:hidden;font-size:15px}
+.dev b{margin-bottom:auto;font-weight:600}.dev i{font-style:normal;background:var(--sky);padding:7px 11px;border-radius:9px;overflow-wrap:anywhere;animation:in .25s}@keyframes in{from{transform:translateY(12px);opacity:0}}
+form{display:flex;gap:10px;margin-top:12px}form input{flex:1;min-width:0;font:inherit;padding:12px 14px;border:0;border-radius:6px;color:var(--ink)}
+.win{padding:0;display:grid;grid-template-columns:7fr 5fr;background:var(--hot);color:#fff}.win img{width:100%;height:100%;object-fit:cover;display:block}.win div{padding:clamp(28px,5vw,80px) var(--pad);align-self:center}.win h2{font-size:clamp(36px,4.6vw,74px);margin-bottom:22px}.win p{font-weight:560}
+dl{margin-top:40px;display:grid;grid-template-columns:5fr 7fr;gap:30px clamp(24px,5vw,80px)}dt{font-weight:750;font-size:22px;line-height:1.25}dt small{display:block;font-weight:450;font-size:17px;margin-top:4px}
+.end{background:var(--white)}.end nav{display:flex;flex-wrap:wrap;gap:12px 30px;margin-top:34px;font-size:21px;font-weight:650}
+@media(max-width:760px){h1 br{display:block}.top div a:nth-child(-n+2){display:none}.cols,dl,.win{grid-template-columns:1fr}dl{gap:8px}dd{margin-bottom:24px}h1{font-size:10vw;padding-top:4vh}#read{margin:0;text-align:left;min-width:0;width:100%}.dev{gap:7px}.dev div{padding:9px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header class="hero"><div class="top"><span>Tayyab Nasir</span><div><a href="#work">Work</a><a href="#exp">Experience</a><a href="../public/resume.pdf">Resume</a><a href="#contact">Contact</a></div></div>
+<h1 id="h"><span>I build backends</span><span>that hold when</span><span>everyone <br>shows up.</span></h1>
+<div class="stage"><canvas id="c" role="img" aria-label="Simulation of requests travelling from users to a server, with or without a queue in between"></canvas></div>
+<div class="ctl"><button id="rush">Send 150 requests</button><label><input type="checkbox" id="q" role="switch" checked>Queue in front of the server</label><span id="read" aria-live="off"></span></div></header>
+<section class="edu" id="work"><h2>EduStream survives the upload rush</h2><div class="cols"><div><p>A video learning platform for web and mobile. When a whole class uploads at once, most systems choke on processing. EduStream puts uploads in an Amazon SQS queue and lets EC2 workers transcode them with FFmpeg at their own pace.</p><p>API blocking time fell by 85%, and the project placed first in the university class.</p><p>Flutter, AWS Lambda, DynamoDB, SQS, EC2, CloudFormation</p></div><img src="../public/edustream-arch.webp" alt="EduStream architecture diagram: clients, API layer, SQS buffer, EC2 worker and notifications"></div></section>
+<section class="chat"><h2>Tayyab Chat reaches every device at once</h2><div class="cols"><div><p>One message, broadcast to web, iOS and Android in under 100 ms using Firestore streams, with push notifications sent by Cloud Functions.</p><p>Type something to see the idea, or <a href="https://tayyab-chat.web.app/">open the real app</a>.</p></div><div><div class="dev" id="dev"><div><b>Web</b></div><div><b>iPhone</b></div><div><b>Android</b></div></div><form id="f"><input id="m" maxlength="60" aria-label="Message" placeholder="Say salaam"><button>Send</button></form></div></div></section>
+<section class="win"><img src="../public/hackathon-award.webp" alt="Team Coders Den on stage at AUREX 26 holding the winner's cheque"><div><h2>First of 45 teams at AUREX ’26</h2><p>With team <a href="https://codersden.dev">Coders Den</a>, I designed, built and deployed a full-stack Smart City platform at Bahria University’s national web development competition.</p></div></section>
+<section id="exp"><h2>Where I’ve worked</h2><dl><dt>Teaching Assistant<small>Information Technology University, Lahore. Since February 2026</small></dt><dd><p>Moved programming labs to GitHub Classroom and built the automated tests that grade them, using GitHub Actions and Catch2.</p></dd><dt>Flutter Development Intern<small>Granjur Technologies. June to August 2025</small></dt><dd><p>Built cross-platform mobile interfaces with a team of ten developers, and improved the sign-in flow. <a href="../public/tayyab-nasir-flutter-internship-certificate.webp">See the certificate</a></p></dd></dl></section>
+<section class="end" id="contact"><h2>Got something that has to stay up?</h2><p style="margin-top:24px">I’m in Lahore, finishing a software engineering degree in 2027, and open to remote and contract work.</p><nav aria-label="Contact"><a href="mailto:muhammadtayyab35201@gmail.com">Email me</a><a href="https://www.linkedin.com/in/muhammad-tayyab-41a0b6213">LinkedIn</a><a href="https://github.com/MuhammadTayyabNasir">GitHub</a><a href="../public/resume.pdf">Resume</a></nav></section>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),q=document.getElementById('q'),h=document.getElementById('h'),read=document.getElementById('read');
+const HOT='#f0401f',INK='#13235b',OK='#087a55';let W,H,ps=[],pend=0,served=0,lost=0,down=0,load=0,busy=[0,0,0],last=0,tr=0;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function size(){const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)}addEventListener('resize',size);size();
+const R=()=>W<700?4.5:7;
+const add=()=>ps.push({x:-10,y:H*(.12+Math.random()*.76),s:'go',v:W*(.34+Math.random()*.2),vy:0});
+function slot(i){const g=R()*2.7,rows=Math.max(4,Math.floor(H*.62/g));return[W*.69-Math.floor(i/rows)*g,H*.5-rows*g/2+(i%rows+.5)*g]}
+const wy=i=>H*(.5+(i-1)*.25);
+function step(dt){
+ if(!calm){tr+=dt;if(tr>.55){tr=0;add()}}
+ if(pend>0){const n=Math.min(pend,Math.ceil(dt*130));pend-=n;for(let i=0;i<n;i++)add()}
+ down=Math.max(0,down-dt);let qi=0,inside=0;const sx=W*.78;
+ for(const p of ps){
+  if(p.s==='go'){p.x+=p.v*dt;
+   if(q.checked){if(p.x>W*.3)p.s='wait'}
+   else if(p.x>sx-14){if(down>0){p.s='fall';p.vx=-60-Math.random()*220;p.vy=-Math.random()*220;lost++}else{p.s='in';p.t=.5+Math.random()*.4;p.y=wy(Math.floor(Math.random()*3))+(Math.random()-.5)*H*.13;p.x=sx+10+Math.random()*W*.06}}}
+  else if(p.s==='wait'){if(!q.checked){p.s='go';continue}const i=qi++;const w=busy.findIndex(b=>b<=0);
+   if(i===0&&w>=0&&down<=0&&p.x>W*.5){busy[w]=.13;p.s='work';p.w=w;p.t=.13}else{const[a,b]=slot(i);const k=1-Math.exp(-dt*7);p.x+=(a-p.x)*k;p.y+=(b-p.y)*k}}
+  else if(p.s==='work'){const k=1-Math.exp(-dt*26);p.x+=(sx+W*.035-p.x)*k;p.y+=(wy(p.w)-p.y)*k;p.t-=dt;if(p.t<=0){p.s='out';served++}}
+  else if(p.s==='in'){inside++;p.t-=dt;if(p.t<=0){p.s='out';served++}}
+  else if(p.s==='out')p.x+=W*.5*dt;
+  else{p.vy+=900*dt;p.x+=p.vx*dt;p.y+=p.vy*dt}}
+ busy=busy.map(b=>b-dt);
+ if(!q.checked&&inside>14&&down<=0){down=3;for(const p of ps)if(p.s==='in'){p.s='fall';p.vx=-80-Math.random()*320;p.vy=-Math.random()*320;lost++}}
+ ps=ps.filter(p=>p.x<W+20&&p.y<H+20);
+ const goal=down>0?1:q.checked?Math.min(.12,qi/900):Math.min(1,inside/14)*.7;load+=(goal-load)*(1-Math.exp(-dt*(goal>load?9:2.5)));
+ h.style.setProperty('--ls',(-.02+.05*load).toFixed(3)+'em');h.style.setProperty('--w',((W<760?92:132)-(W<760?42:82)*load).toFixed(1));
+ read.textContent=down>0?`Server down. ${lost} requests lost`:`${served} served, ${qi} waiting, ${lost} lost`}
+function draw(){x.clearRect(0,0,W,H);const r=R(),sx=W*.78,sw=W*.07;
+ for(let i=0;i<3;i++){x.fillStyle=down>0?HOT:INK;x.save();x.translate(sx+sw/2,wy(i));if(down>0)x.rotate((i-1)*.09+.05);x.fillRect(-sw/2,-H*.1,sw,H*.2);x.fillStyle=down>0?INK:'#fff';for(let j=0;j<4;j++)x.fillRect(-sw*.34,-H*.062+j*H*.037,sw*(j?.68:.2),H*.012);x.restore()}
+ if(q.checked){const g=slot(0),rows=Math.max(4,Math.floor(H*.62/(r*2.7))),b=slot(rows-1);x.strokeStyle=INK;x.lineWidth=3;x.beginPath();x.moveTo(W*.33,g[1]-r*2.4);x.lineTo(g[0]+r*2.4,g[1]-r*2.4);x.moveTo(W*.33,b[1]+r*2.4);x.lineTo(g[0]+r*2.4,b[1]+r*2.4);x.stroke()}
+ for(const p of ps){x.fillStyle=p.s==='out'?OK:p.s==='in'||p.s==='work'?'#fff':HOT;x.beginPath();x.arc(p.x,p.y,r,0,7);x.fill()}}
+function loop(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;if(scrollY<innerHeight){step(dt);draw()}requestAnimationFrame(loop)}requestAnimationFrame(loop);
+document.getElementById('rush').onclick=()=>pend+=150;q.onchange=()=>{served=lost=0;down=0};
+const say=t=>document.querySelectorAll('#dev div').forEach((d,i)=>setTimeout(()=>{const e=document.createElement('i');e.textContent=t;d.append(e);while(d.children.length>5)d.children[1].remove()},i*35));say('Class starts at 9');
+document.getElementById('f').onsubmit=e=>{e.preventDefault();const m=document.getElementById('m');say(m.value.trim()||'Salaam');m.value=''};
+</script><script src="switch.js"></script></body></html>

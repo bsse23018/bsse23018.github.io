@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>B Truck art: Tayyab Nasir</title>
+<link href="https://fonts.googleapis.com/css2?family=Rakkas&family=Gulzar&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#c4122f;--yel:#ffc81e;--teal:#007f86;--pink:#f2559d;--navy:#1a1450;--cream:#fff;--pad:clamp(14px,3vw,44px)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{background:var(--red);color:var(--navy);font:400 19px/1.5 Mukta,sans-serif}
+a{color:inherit;font-weight:700;text-underline-offset:.18em}a:focus-visible{outline:4px solid var(--navy);outline-offset:3px}
+.truck{min-height:100svh;padding:var(--pad) var(--pad) 0;display:flex;flex-direction:column}
+.frame{background:var(--navy);padding:12px;border-radius:26px 26px 6px 6px;flex:1;display:flex;flex-direction:column}
+.band{height:46px;flex:none;background-size:auto 46px;background-position:center}
+.crown{display:flex;align-items:center;justify-content:space-between;gap:16px;color:#fff;padding:8px 18px 14px}.crown nav{display:flex;gap:22px}.crown a{text-decoration:none}.crown a:hover{color:var(--yel)}
+.board{flex:1;background:var(--yel);display:grid;grid-template-columns:minmax(110px,1fr) minmax(0,3.6fr) minmax(110px,1fr);align-items:center;overflow:hidden;position:relative}
+.board svg{width:100%;height:100%;min-height:0;max-height:62vh}.mid{text-align:center;padding:18px 0}
+.ur{font:400 clamp(38px,6vw,86px)/1.75 Gulzar,serif;color:var(--teal);direction:rtl}
+h1{font:400 clamp(64px,13.2vw,205px)/.8 Rakkas,serif;color:var(--red);text-shadow:.025em .025em 0 #fff,.05em .05em 0 var(--navy)}
+.mid p{margin:26px auto 0;max-width:31ch;font-size:clamp(19px,1.9vw,27px);line-height:1.3;font-weight:600}
+#ch{display:block;width:100%;height:150px;touch-action:pan-y}
+section{padding:26px var(--pad) 40px}h2{font:400 clamp(44px,7vw,104px)/.95 Rakkas,serif}
+.panel{background:var(--navy);padding:12px;border-radius:6px;margin-bottom:34px}.in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,60px);padding:clamp(22px,4vw,60px);align-items:center}.in p{margin-top:16px;max-width:52ch}.in img{width:100%;display:block;border:8px solid #fff}
+.t{background:var(--teal);color:#fff}.p{background:var(--pink)}.y{background:var(--yel)}.w{background:#fff}.t h2{color:var(--yel)}.p h2{color:var(--navy)}.y h2,.w h2{color:var(--red)}
+.jobs{align-items:start}.jobs h3{font:400 33px/1.05 Rakkas,serif}.jobs p{margin-top:8px}
+.plate{display:block;text-align:center;background:#fff;border:7px solid var(--navy);border-radius:14px;padding:16px 26px;font:400 clamp(34px,6vw,84px)/1 Rakkas,serif;text-decoration:none;color:var(--navy);max-width:900px;margin:0 auto}.plate:hover{background:var(--yel)}
+.end{text-align:center;color:#fff}.end>p{margin:22px auto}.end nav{display:flex;justify-content:center;gap:28px}
+@media(max-width:760px){.crown nav a:nth-child(-n+2){display:none}.board{grid-template-columns:1fr;grid-template-rows:auto;align-content:center}.board svg{height:135px;}.in{grid-template-columns:1fr}h1{font-size:25vw}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="truck"><div class="frame"><div class="crown"><span>Lahore, Pakistan</span><nav><a href="#work">Work</a><a href="#exp">Experience</a><a href="../public/resume.pdf">Resume</a><a href="#contact">Contact</a></nav></div><div class="band"></div>
+<div class="board"><svg class="ros" viewBox="0 0 200 420"></svg><div class="mid"><div class="ur" lang="ur">طیب ناصر</div><h1>Tayyab Nasir</h1><p>Software engineer. I build cloud systems and mobile apps that carry a heavy load.</p></div><svg class="ros" viewBox="0 0 200 420"></svg></div><div class="band"></div></div>
+<canvas id="ch" aria-hidden="true"></canvas></header>
+<section id="work">
+<article class="panel"><div class="band"></div><div class="in t"><div><h2>EduStream</h2><p>A video learning platform that stays up when a whole class uploads at once. Uploads wait in an Amazon SQS queue while EC2 workers transcode them with FFmpeg.</p><p>API blocking time fell by 85%, and the project placed first in the university class.</p></div><img src="../public/edustream-arch.webp" alt="EduStream architecture diagram"></div></article>
+<article class="panel"><div class="band"></div><div class="in p"><img src="../public/hackathon-award.webp" alt="Team Coders Den on stage at AUREX 26 holding the winner's cheque"><div><h2>First of 45 at AUREX ’26</h2><p>With team <a href="https://codersden.dev">Coders Den</a>, I built and deployed a full-stack Smart City platform at Bahria University’s national web development competition.</p></div></div></article>
+<article class="panel"><div class="band"></div><div class="in y"><div><h2>Tayyab Chat</h2><p>One message, broadcast to web, iOS and Android in under 100 ms using Firestore streams, with push notifications sent by Cloud Functions.</p><p><a href="https://tayyab-chat.web.app/">Open the app</a></p></div><img src="../public/tayyabchat-site.webp" alt="Tayyab Chat sign-in screen"></div></article>
+<article class="panel" id="exp"><div class="band"></div><div class="in w jobs"><div><h3>Teaching Assistant</h3><p><b>Information Technology University, since February 2026</b></p><p>Moved programming labs to GitHub Classroom and built the automated tests that grade them.</p></div><div><h3>Flutter Development Intern</h3><p><b>Granjur Technologies, June to August 2025</b></p><p>Built cross-platform mobile interfaces with a team of ten developers. <a href="../public/tayyab-nasir-flutter-internship-certificate.webp">See the certificate</a></p></div></div></article></section>
+<section class="end" id="contact"><a class="plate" href="mailto:muhammadtayyab35201@gmail.com">Email Tayyab</a><p>Open to remote and contract work.</p><nav aria-label="Contact"><a href="https://www.linkedin.com/in/muhammad-tayyab-41a0b6213">LinkedIn</a><a href="https://github.com/MuhammadTayyabNasir">GitHub</a><a href="../public/resume.pdf">Resume</a></nav></section>
+<script>
+const C={r:'#c4122f',y:'#ffc81e',t:'#007f86',p:'#f2559d',n:'#1a1450',w:'#ffffff'};
+const petals=(cx,cy,n,r,rx,ry,f)=>Array.from({length:n},(_,i)=>`<ellipse cx="${cx}" cy="${cy-r}" rx="${rx}" ry="${ry}" fill="${f}" transform="rotate(${i*360/n} ${cx} ${cy})"/>`).join('');
+const ros=(cx,cy,s,a,b,d)=>`<g transform="translate(${cx} ${cy}) scale(${s})">${petals(0,0,16,40,8,17,C.n)}${petals(0,0,16,38,6,14,a)}${petals(0,0,12,25,7,14,C.w)}${petals(0,0,12,24,5,11,b)}<circle r="17" fill="${C.n}"/>${petals(0,0,8,9,4,6,d)}<circle r="5" fill="${C.w}"/></g>`;
+const leaf=(x,y,a,f)=>`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M0 0C14-14 14-38 0-54C-14-38-14-14 0 0Z" fill="${f}" stroke="${C.n}" stroke-width="3"/><path d="M0-8V-42" stroke="${C.w}" stroke-width="3" stroke-linecap="round"/></g>`;
+document.querySelectorAll('.ros').forEach(s=>s.innerHTML=`<path d="M100 60V380" stroke="${C.n}" stroke-width="7"/>`+[130,300].map(y=>leaf(100,y,-58,C.t)+leaf(100,y,58,C.t)+leaf(100,y+14,-112,C.p)+leaf(100,y+14,112,C.p)).join('')+ros(100,64,.98,C.p,C.r,C.y)+ros(100,212,1.35,C.r,C.t,C.p)+ros(100,362,.98,C.t,C.p,C.y));
+const tile=`<svg xmlns="http://www.w3.org/2000/svg" width="92" height="46" viewBox="0 0 92 46"><rect width="92" height="46" fill="${C.t}"/><path d="M0 0H92L69 23 46 0 23 23Z" fill="${C.p}"/><path d="M0 46H92L69 23 46 46 23 23Z" fill="${C.r}"/><path d="M23 7 39 23 23 39 7 23Z" fill="${C.y}"/><path d="M69 7 85 23 69 39 53 23Z" fill="${C.w}"/><circle cx="23" cy="23" r="6" fill="${C.r}"/><circle cx="69" cy="23" r="6" fill="${C.t}"/><circle cx="0" cy="23" r="5" fill="${C.w}"/><circle cx="46" cy="23" r="5" fill="${C.y}"/><circle cx="92" cy="23" r="5" fill="${C.w}"/></svg>`;
+document.querySelectorAll('.band').forEach(b=>b.style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent(tile)}")`);
+// Hanging chains: each is a pendulum the pointer (or scrolling) knocks.
+const c=document.getElementById('ch'),x=c.getContext('2d');let W,k=[],px=null,raf=0,last=0;
+function size(){const d=Math.min(devicePixelRatio||1,2);W=c.clientWidth;c.width=W*d;c.height=150*d;x.setTransform(d,0,0,d,0,0);const n=Math.floor(W/30);k=Array.from({length:n},(_,i)=>({x:(i+.5)*W/n,a:0,v:0,l:5+Math.round(2*Math.sin(i/n*Math.PI*6)**2)}));draw()}
+function draw(){x.clearRect(0,0,W,150);k.forEach((o,i)=>{let X=o.x,Y=0;for(let j=0;j<o.l;j++){const a=o.a*(1+j*.12),nx=X+Math.sin(a)*15,ny=Y+Math.cos(a)*15;x.save();x.translate((X+nx)/2,(Y+ny)/2);x.rotate(-a);x.strokeStyle='#ffe9a8';x.lineWidth=3;x.beginPath();x.ellipse(0,0,j%2?1.5:4.5,9,0,0,7);x.stroke();x.restore();X=nx;Y=ny}
+ const a=o.a*1.7;x.save();x.translate(X,Y);x.rotate(-a);x.fillStyle=[C.y,C.w,C.p][i%3];x.beginPath();x.moveTo(0,0);x.bezierCurveTo(20,16,9,34,0,40);x.bezierCurveTo(-9,34,-20,16,0,0);x.fill();x.fillStyle=C.n;x.beginPath();x.arc(0,21,4,0,7);x.fill();x.restore()})}
+function tick(t){const dt=Math.min(.03,(t-last)/1000||.016);last=t;let e=0;k.forEach((o,i)=>{const L=k[i-1]?.a??0,Rr=k[i+1]?.a??0;o.v+=(-46*o.a+9*(L+Rr-2*o.a)-1.5*o.v)*dt;o.a=Math.max(-1,Math.min(1,o.a+o.v*dt));e+=Math.abs(o.v)+Math.abs(o.a)});draw();raf=e>.05?requestAnimationFrame(tick):0}
+const wake=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}};
+c.addEventListener('pointermove',e=>{const X=e.offsetX;if(px!==null)k.forEach(o=>{if((o.x-px)*(o.x-X)<=0||Math.abs(o.x-X)<16)o.v+=Math.max(-3,Math.min(3,(X-px)*.12))});px=X;wake()});c.addEventListener('pointerleave',()=>px=null);
+let sy=0;if(!matchMedia('(prefers-reduced-motion:reduce)').matches)addEventListener('scroll',()=>{const d=scrollY-sy;sy=scrollY;if(sy<innerHeight){k.forEach((o,i)=>o.v+=Math.max(-.6,Math.min(.6,d*.006))*(i%2?1:.7));wake()}},{passive:true});
+addEventListener('resize',size);size();
+</script><script src="switch.js"></script></body></html>

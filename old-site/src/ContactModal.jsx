@@ -1,4 +1,5 @@
 import { AnimatePresence, motion } from "framer-motion";
+import { useState } from "react";
 
 const contactItems = [
   {
@@ -55,6 +56,30 @@ const contactItems = [
 ];
 
 export default function ContactModal({ isOpen, onClose }) {
+  const [copiedLabel, setCopiedLabel] = useState("");
+  const [copyMessage, setCopyMessage] = useState("");
+
+  const handleCopy = (value, label) => {
+    if (!navigator?.clipboard?.writeText) {
+      setCopyMessage("Clipboard unavailable");
+      return;
+    }
+
+    navigator.clipboard
+      .writeText(value)
+      .then(() => {
+        setCopiedLabel(label);
+        setCopyMessage(`${label} copied`);
+        setTimeout(() => {
+          setCopiedLabel("");
+          setCopyMessage("");
+        }, 1600);
+      })
+      .catch(() => {
+        setCopyMessage("Copy failed");
+      });
+  };
+
   return (
     <AnimatePresence>
       {isOpen ? (
@@ -88,22 +113,65 @@ export default function ContactModal({ isOpen, onClose }) {
             <p className="mt-1 text-xs text-cyan-200/70">
               Direct lines for collaboration and opportunities.
             </p>
+            {copyMessage ? (
+              <p className="mt-2 text-[10px] uppercase tracking-widest text-cyan-300/80">
+                {copyMessage}
+              </p>
+            ) : null}
 
             <div className="mt-6 space-y-3">
               {contactItems.map((item) => (
-                <a
+                <div
                   key={item.label}
-                  href={item.href}
-                  target={item.label === "LinkedIn" ? "_blank" : undefined}
-                  rel={item.label === "LinkedIn" ? "noopener noreferrer" : undefined}
-                  className="flex items-center justify-between rounded-xl border border-cyan-500/20 bg-cyan-950/10 px-4 py-3 text-xs font-mono text-cyan-100 transition-all duration-300 hover:border-cyan-400/60 hover:bg-white/5"
+                  className="flex min-w-0 items-center gap-3 rounded-xl border border-cyan-500/20 bg-cyan-950/10 px-4 py-3 text-xs font-mono text-cyan-100 transition-all duration-300 hover:border-cyan-400/60 hover:bg-white/5"
                 >
-                  <span className="flex items-center gap-3 text-cyan-200">
+                  <a
+                    href={item.href}
+                    target={item.label === "LinkedIn" ? "_blank" : undefined}
+                    rel={item.label === "LinkedIn" ? "noopener noreferrer" : undefined}
+                    className="flex min-w-0 flex-1 items-center gap-3 text-cyan-200"
+                  >
                     {item.icon}
-                    {item.label}
-                  </span>
-                  <span className="text-cyan-100/80">{item.value}</span>
-                </a>
+                    <span>{item.label}</span>
+                    <span
+                      className="ml-auto max-w-[160px] truncate text-cyan-100/80 sm:max-w-[220px]"
+                      title={item.value}
+                    >
+                      {item.value}
+                    </span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      handleCopy(item.value, item.label);
+                    }}
+                    className="min-w-[64px] rounded-full border border-cyan-500/30 bg-cyan-950/40 px-2.5 py-1 text-[10px] uppercase tracking-widest text-cyan-100 transition-all duration-300 hover:border-cyan-400/60 hover:bg-cyan-950/60 hover:shadow-[0_0_18px_rgba(34,211,238,0.3)]"
+                    aria-label={`Copy ${item.label}`}
+                  >
+                    {copiedLabel === item.label ? (
+                      "Copied"
+                    ) : (
+                      <span className="inline-flex items-center gap-1">
+                        <svg
+                          viewBox="0 0 24 24"
+                          className="h-3.5 w-3.5"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M9 9h9a2 2 0 0 1 2 2v9H9a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Zm-4 6V5a2 2 0 0 1 2-2h10"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="1.5"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                        Copy
+                      </span>
+                    )}
+                  </button>
+                </div>
               ))}
             </div>
           </motion.div>

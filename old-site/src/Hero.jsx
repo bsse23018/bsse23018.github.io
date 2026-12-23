@@ -41,11 +41,14 @@ export default function Hero() {
           <div className="flex items-center gap-3">
             <span className="h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.9)]" />
             <img
-              src="/mypic.png"
-              alt="Tayyab Nasir"
+              src="/tayyab-nasir-software-engineer.webp"
+              alt="Tayyab Nasir - Cloud Architecture & Real-Time Systems Software Engineer"
+              title="Tayyab Nasir - Cloud Architecture & Real-Time Systems Software Engineer"
               className="h-8 w-8 rounded-full border border-cyan-500/30 object-cover shadow-[0_0_16px_rgba(34,211,238,0.3)]"
+              loading="lazy"
+              decoding="async"
             />
-            <span className="font-mono text-xs uppercase tracking-[0.4em] text-cyan-200/80">
+            <span className="font-mono text-xs uppercase tracking-[0.3em] text-cyan-200/80 sm:tracking-[0.4em]">
               Tayyab Nasir
             </span>
           </div>
@@ -65,7 +68,7 @@ export default function Hero() {
           </div>
           <a
             href="/resume.pdf"
-            className="rounded-full border border-cyan-500/40 bg-cyan-950/20 px-4 py-2 text-xs font-mono text-cyan-200 shadow-[0_0_20px_rgba(34,211,238,0.2)] transition-all duration-300 hover:border-cyan-400/70 hover:bg-cyan-950/40 hover:shadow-[0_0_26px_rgba(34,211,238,0.35)]"
+            className="rounded-full border border-cyan-500/40 bg-cyan-950/20 px-3 py-2 text-center text-[11px] font-mono text-cyan-200 shadow-[0_0_20px_rgba(34,211,238,0.2)] transition-all duration-300 hover:border-cyan-400/70 hover:bg-cyan-950/40 hover:shadow-[0_0_26px_rgba(34,211,238,0.35)] sm:px-4 sm:text-xs"
           >
             Download Resume
           </a>
