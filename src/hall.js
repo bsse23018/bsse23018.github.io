@@ -10,6 +10,8 @@ import * as Mu from './mughal.js';
 import aurexFar from './img/aurex-far.webp';
 import aurex from './img/aurex.webp';
 import nureDesk from './img/nure-desktop.webp';
+import nureFar from './img/nure-far.webp';
+import eduApp from './img/edustream-app.webp';
 import nurePhone from './img/nure-phone.webp';
 import portrait from './img/portrait.webp';
 
@@ -77,8 +79,8 @@ await breathe();if(!wanted())return;
 const std=(map,o={})=>new T.MeshStandardMaterial({map,roughness:.5,...o}),zf=.43;
 const Q=[
   {ar:'بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ',en:'In the name of Allah, the Most Gracious, the Most Merciful (1:1)',at:-2},
-  {ar:'وَمَا تَوْفِيقِىٓ إِلَّا بِٱللَّهِ',en:'And my success can only come from Allah (11:88)',at:-18},
-  {ar:'وَلِبَاسُ ٱلتَّقْوَىٰ ذَٰلِكَ خَيْرٌ',en:'The clothing of righteousness\u00a0– that is best (7:26)',at:-34},
+  {ar:'وَلِبَاسُ ٱلتَّقْوَىٰ ذَٰلِكَ خَيْرٌ',en:'The clothing of righteousness\u00a0– that is best (7:26)',at:-18},
+  {ar:'وَمَا تَوْفِيقِىٓ إِلَّا بِٱللَّهِ',en:'And my success can only come from Allah (11:88)',at:-34},
   {ar:'ٱلَّذِى عَلَّمَ بِٱلْقَلَمِ',en:'He who taught by the pen (96:4)',at:-50},
   {ar:'وَقُولُوا۟ لِلنَّاسِ حُسْنًا',en:'Speak good words to all people (2:83)',at:-66},
   {ar:'وَأَن لَّيْسَ لِلْإِنسَـٰنِ إِلَّا مَا سَعَىٰ',en:'That man can have nothing but what he strives for (53:39)',at:-82},
@@ -88,7 +90,7 @@ const LW=7,LH=1.9,LY=5.56,slabT=Mu.blank(LW,LH);
 for(const q of Q)if(q.at){slabs.push([mesh(new T.PlaneGeometry(LW,LH),std(slabT,{emissive:0xffffff,emissiveMap:slabT,emissiveIntensity:.34}),0,LY,q.at+.16),q.at,q.at===-2?40:17.5,.34]);}
 {const at=Q.filter(q=>q.at).map(q=>q.at);inst(new T.BoxGeometry(LW+.1,LH,.3),marble,at.map(z=>M(0,LY,z)));inst(new T.BoxGeometry(LW,.09,.42),new T.MeshStandardMaterial({color:0x7d3524,roughness:.7}),at.flatMap(z=>[M(0,LY-LH/2,z),M(0,LY+LH/2,z)]))}
 await breathe();if(!wanted())return;
-const words=Mu.inscriptions(document.getElementById('ayat'),Q.map((q,i)=>q.at?{ar:[q.ar],en:q.en,z:q.at+.17,y:LY+.3,ey:LY-.53,w:4.1,h:.92,ew:i?4.9:5.5,es:i?.25:.28,col:'#120d0a',ecol:'#5a1510',from:i?17.5:40,till:i===1||i===5?12.6:11}
+const words=Mu.inscriptions(document.getElementById('ayat'),Q.map((q,i)=>q.at?{ar:[q.ar],en:q.en,z:q.at+.17,y:LY+.3,ey:LY-.53,w:4.1,h:.92,ew:i?4.9:5.5,es:i?.25:.28,col:'#120d0a',ecol:'#5a1510',from:i?17.5:40,till:i===2||i===5?12.6:11}
   :{ar:['وَقُل رَّبِّ','زِدْنِى عِلْمًا'],en:q.en,z:END-.36,y:4.5,ey:2.12,w:1.78,h:1.6,ew:3.7,es:.25,col:'#ffdc92',ecol:'#4a120d',from:24,till:2}));
 inst(new T.PlaneGeometry(.62,6.35),std(Mu.strip()),crossZ.flatMap(z=>[M(4.46,4.49,z+zf),M(-4.46,4.49,z+zf)]));
 {const t=redInlay.clone();t.repeat.set(12,.9);inst(new T.PlaneGeometry(9.5,.7),std(t),crossZ.map(z=>M(0,8.02,z+zf)))}
@@ -156,8 +158,8 @@ const w1=word('TAYYAB'),w2=word('NASIR');
 await breathe();if(!wanted())return;
 // Exhibits.
 const plinth=(x,z,w,d)=>{const g=new T.Group();g.position.set(x,0,z);S.add(g);mesh(new RoundedBoxGeometry(w,.42,d,3,.04),marble,0,.21,0,g);mesh(new T.BoxGeometry(w-.24,.05,d-.24),new T.MeshStandardMaterial({color:0x5b2b22,roughness:.7}),0,.44,0,g);return g};
-const X0=plinth(1.75,-14,4.4,1.3),XN=plinth(-1.75,-30,4,1.7),X1=plinth(1.75,-46,3.7,1.7),X2=plinth(-1.75,-62,3.7,1.7),X3=plinth(1.85,-78,2.9,1.2);
-X0.rotation.y=-.24;XN.rotation.y=.27;X1.rotation.y=-.3;X2.rotation.y=.3;X3.rotation.y=-.26;
+const XN=plinth(1.75,-14,4,1.7),X0=plinth(-1.75,-30,4.4,1.3),X1=plinth(1.75,-46,3.7,1.7),X2=plinth(-1.75,-62,3.7,1.7),X3=plinth(1.85,-78,2.9,1.2);
+XN.rotation.y=-.24;X0.rotation.y=.26;X1.rotation.y=-.3;X2.rotation.y=.3;X3.rotation.y=-.26;
 // EduStream: uploads queue in glass, three workers drain it.
 const glass=new T.MeshPhysicalMaterial({color:0x9fd0d8,transparent:true,opacity:.13,roughness:.08,depthWrite:false,side:T.DoubleSide});
 mesh(new T.BoxGeometry(2.1,1.15,.86),glass,-.62,1.32,0,X1);const eg=new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(2.1,1.15,.86)),new T.LineBasicMaterial({color:0xcfeef0,transparent:true,opacity:.75}));eg.position.set(-.62,1.32,0);X1.add(eg);
@@ -182,7 +184,7 @@ function queue(dt,near){drip+=dt;const left=jobs.reduce((a,j)=>a+(j.s===0),0)+pe
   for(let i=0;i<NQ;i++){const j=jobs[i];if(j){dm.position.set(j.x,j.y,j.z);dm.scale.setScalar(j.s===2?Math.max(.01,1-j.t/.75):1)}else dm.scale.setScalar(0);dm.updateMatrix();cubes.setMatrixAt(i,dm.matrix);cubes.setColorAt(i,j&&j.s===2?cB:cA)}
   cubes.instanceMatrix.needsUpdate=true;cubes.instanceColor.needsUpdate=true}
 const sign=(x,w)=>{const c=document.createElement('canvas');c.width=w*600;c.height=144;const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=16;mesh(new T.PlaneGeometry(w,.24),new T.MeshBasicMaterial({map:t,transparent:true}),x,.21,.853,X1);return txt=>{const g=c.getContext('2d');g.clearRect(0,0,c.width,144);g.font='600 92px Geologica,sans-serif';g.textAlign='center';g.fillStyle='#5a2316';g.fillText(txt,c.width/2,104);t.needsUpdate=true}};
-const qs=sign(-.62,2);sign(1.25,.95)('Workers');function tally(n){qs('Queue: '+n+' waiting')}
+const qs=sign(-.62,2);sign(1.25,.95)('EC2');function tally(n){qs('Queue: '+n+' waiting')}
 await breathe();if(!wanted())return;
 // Tayyab Chat: one message, three devices.
 const lines=['Class starts at 9','On my way','Salaam everyone','Deployed. Check it now','Chai after the lab?'];let log=[2,1,4,0],pulse=0;
@@ -218,7 +220,7 @@ const heap=(x,y,n,w,h,s)=>Array.from({length:n},()=>{const a=Math.random()*Math.
 X3.scale.setScalar(.9);const F0=Mu.frame(X0,archPts,F0map,3.1,2.48,.46,'1st');Mu.bloom(X0,[...along(F0.outline,2.3,.085,.125,.1),...heap(-1.75,.5,30,.5,.62,.15),...heap(1.75,.5,30,.5,.62,.15),...Array.from({length:22},(_,i)=>[-1.25+i*.12,.52+rnd(.06),.5,.1])]);
 const F3=Mu.frame(X3,archPts,F3map,1.8,2.4,.46);Mu.bloom(X3,[...heap(-1.12,.5,22,.36,.5,.13),...heap(1.12,.5,22,.36,.5,.13)]);
 // Nure Asmir: the client's shop on a large framed screen, and on a phone that scrolls through the page by itself.
-const NDmap=load(),NPmap=load(),shop=(()=>{const lit=m=>new T.MeshBasicMaterial({map:m,color:new T.Color().setScalar(.8)}),w=2.72,h=w*842/1360,y=.5+.17+h/2,g=new T.Group();g.position.set(-.42,0,-.22);XN.add(g);
+const NDmap=load(nureFar),EDmap=load(),NPmap=load(),shop=(()=>{const lit=m=>new T.MeshBasicMaterial({map:m,color:new T.Color().setScalar(.8)}),w=2.72,h=w*842/1360,y=.5+.17+h/2,g=new T.Group();g.position.set(-.42,0,-.22);XN.add(g);
   mesh(new RoundedBoxGeometry(w+.2,h+.2,.09,3,.03),gilt,0,y,-.02,g);mesh(new RoundedBoxGeometry(w+.1,h+.1,.05,3,.02),dark,0,y,.012,g);mesh(new T.PlaneGeometry(w,h),lit(NDmap),0,y,.0385,g);
   for(const x of[-.85,.85]){mesh(new RoundedBoxGeometry(.1,.2,.09,3,.02),gilt,x,.55,-.02,g);mesh(new RoundedBoxGeometry(.3,.04,.46,3,.015),gilt,x,.485,-.02,g)}
   const pw=.52,ph=1.08,b=.04,q=new T.Group();q.position.set(1.33,1.06,.42);q.rotation.order='YXZ';q.rotation.set(-.12,-.12,0);XN.add(q);
@@ -229,6 +231,10 @@ const NDmap=load(),NPmap=load(),shop=(()=>{const lit=m=>new T.MeshBasicMaterial(
   // The page is long: only one screenful shows, moving down in steps with a rest at each, then back to the top.
   const see=(ph-b)/(pw-b)*512/3085,stop=[0,.3,.62,1,1];NPmap.repeat.y=see;NPmap.matrixAutoUpdate=true;
   return t=>{const c=t/3.6%(stop.length),i=Math.floor(c),a=stop[i],z=stop[(i+1)%stop.length],k=Math.min(1,Math.max(0,(c-i-.55)/.45));NPmap.offset.y=(1-see)*(1-(a+(z-a)*ease(k)))}})();
+// EduStream: the real app, above its queue.
+{const w=1.9,h=w*726/1109,y=2.12+h/2,g=new T.Group();g.position.set(-.1,0,-.62);X1.add(g);mesh(new RoundedBoxGeometry(w+.12,h+.12,.07,3,.03),dark,0,y,0,g);mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:EDmap,color:new T.Color().setScalar(.8)}),0,y,.037,g);for(const x of[-.7,.7])mesh(new T.CylinderGeometry(.028,.028,1.7,12),gilt,x,1.3,-.02,g)}
+// Roses at the feet of the shop.
+Mu.bloom(XN,[...heap(-1.86,.5,16,.2,.3,.12),...heap(1.88,.5,12,.16,.24,.11)]);
 const pic=new T.PointLight(0xffd9a8,9,6,1.6);S.add(pic);
 await breathe();if(!wanted())return;
 // Petals on the floor.
@@ -264,7 +270,7 @@ const N=texts.length-1,probe=new T.PerspectiveCamera(),pt=new T.Vector3();
 function fit(){const st=stops();texts.forEach((el,i)=>{if(!i)return;const[z,x,lx,ly]=st[i];probe.copy(cam);probe.position.set(x,1.72,z);probe.lookAt(lx,ly,z-7);probe.updateMatrixWorld();
   const at=i<N?Q[i].at+.2:END-.36,low=i<N?LY-LH/2-.05:1.6,hw=i<N?LW/2:2.2,ys=[-hw,hw].map(X=>{pt.set(X,low,at).project(probe);return(1-pt.y)/2*H}),line=i===N&&!port?H*.12:Math.max(...ys),pad=parseFloat(getComputedStyle(el).bottom)||0,room=seen-pad-line-18;
   // Upright phones: the text also gives way a little to keep the exhibit's stand in view.
-  let foot=0;if(port&&i<N){const X=[0,X0,XN,X1,X2,X3][i].position;pt.set(X.x,.3,X.z+.6).project(probe);foot=H-pad-(1-pt.y)/2*H-(H-seen)}
+  let foot=0;if(port&&i<N){const X=[0,XN,X0,X1,X2,X3][i].position;pt.set(X.x,.3,X.z+.6).project(probe);foot=H-pad-(1-pt.y)/2*H-(H-seen)}
   let k=1;el.style.setProperty('--k',k);while(k>.66&&el.offsetHeight>room||foot&&k>.89&&el.offsetHeight>foot)el.style.setProperty('--k',k=+(k-.03).toFixed(2));el.style.setProperty('--up',Math.round(Math.max(0,Math.min(port?0:H*.2,seen-pad-el.offsetHeight-line-4)))+'px')})}
 // Sharpness. "best" is used whenever the visitor stands still; "pace" is the sharpest level this machine can walk at.
 let W,H,port;const best=Math.min(devicePixelRatio||1,2),pace=(lite?[1.1,1.3,1.5,1.75]:[.75,.87,1,1.25,1.5]).filter(v=>v<best).concat(lite?best:Math.min(best,1.5)).filter((v,i,a)=>a.indexOf(v)===i);
@@ -278,7 +284,7 @@ const res=()=>{R.setPixelRatio(dpr);R.setSize(W,H,false);if(comp){comp._pixelRat
 // Phones: the picture is as tall as the screen without the address bar, so the bar sliding away changes nothing.
 // "seen" is the shortest view so far; text is fitted to that, so it never meets an ayah.
 let seen=0;const gl=R.domElement;
-function size(){W=innerWidth;H=lite?Math.max(innerHeight,gl.clientHeight):innerHeight;seen=lite?Math.min(seen||1e5,innerHeight):H;port=W/H<.8;X0.position.x=port?1.8:2.35;X0.scale.setScalar(port?.76:.88);XN.position.x=port?-1.42:-2.12;XN.scale.setScalar(port?.86:1.06);X2.position.x=port?-1.42:-2;X2.scale.setScalar(port?.88:1.12);res();cam.aspect=W/H;cam.fov=port?58:42;port?cam.setViewOffset(W,H,0,H*.2,W,H):cam.clearViewOffset();cam.updateProjectionMatrix();words.size(W,H);fit()}
+function size(){W=innerWidth;H=lite?Math.max(innerHeight,gl.clientHeight):innerHeight;seen=lite?Math.min(seen||1e5,innerHeight):H;port=W/H<.8;X0.position.x=port?-1.8:-2.6;X0.scale.setScalar(port?.76:.8);XN.position.x=port?1.42:2.12;XN.scale.setScalar(port?.86:1.06);X2.position.x=port?-1.42:-2;X2.scale.setScalar(port?.88:1.12);res();cam.aspect=W/H;cam.fov=port?58:42;port?cam.setViewOffset(W,H,0,H*.2,W,H):cam.clearViewOffset();cam.updateProjectionMatrix();words.size(W,H);fit()}
 size();
 
 let walk=null,lin=0,test;
@@ -300,19 +306,27 @@ function frame(dt,t){
   w1.position.set(px[0]-o*7,port?1.38:.02,1);w2.position.set(px[1]+o*7,.02,1.001);w1.rotation.y=o*.7;w2.rotation.y=-o*.7;w1.visible=w2.visible=o<.995;
   for(const[o,at,from,g]of slabs){const k=ease(Math.min(1,Math.max(0,(from+.5-(z-at))/2.5)));o.material.color.lerpColors(shade,lit,k);o.material.emissiveIntensity=g*(.12+.88*k)}
   light(z);const near=z>-46?X0:X3;pic.position.set(0,3.4,2.4).applyMatrix4(near.matrixWorld);[X0,XN,X1,X2,X3].forEach(g=>g.visible=g.position.z<z+5&&g.position.z>z-58);key.position.set(cam.position.x*.5,3.6,z-4);
-  if(Math.abs(z+22)<16)shop(t);if(Math.abs(z+39)<16||dt===0)queue(dt,Math.abs(p-3)<.3);pulse=Math.max(0,pulse-dt*.9);ring.scale.setScalar(.2+(1-pulse)*1.9);ringM.opacity=pulse;
+  if(z>-22)shop(t);if(Math.abs(z+39)<16||dt===0)queue(dt,Math.abs(p-3)<.3);pulse=Math.max(0,pulse-dt*.9);ring.scale.setScalar(.2+(1-pulse)*1.9);ringM.opacity=pulse;
   if(!still){garden(t,cam);swing(t);dust.position.y=Math.sin(t*.14)*.35;dust.position.x=Math.sin(t*.1)*.4}
   petals(dt,t,cam,test??pv,mix(.1,-.03,Math.min(1,Math.max(0,p-N+1))));
   if(still)garden(0,cam);texts.forEach((el,i)=>{const d=Math.abs(p-i),a=Math.max(0,1-Math.max(0,d-.12)/.2);el.style.opacity=a;el.style.pointerEvents=a>.5?'auto':'none'});
   comp?comp.render():R.render(S,cam);words.draw(cam)}
 // Next, Back, menu links and the arrow keys glide from stop to stop. Scrolling takes over at any moment.
-const names=['Start','AUREX award','Nure Asmir','EduStream','Tayyab Chat','Experience','Contact'],nx=document.getElementById('next'),bk=document.getElementById('back');let shown=-1;
+const names=['Start','Nure Asmir','AUREX award','EduStream','Tayyab Chat','Experience','Contact'],nx=document.getElementById('next'),bk=document.getElementById('back');let shown=-1;
 const top=i=>i>=N?document.documentElement.scrollHeight-innerHeight:secs[i].offsetTop,here=()=>walk?walk.to:Math.round(target());
 const yOf=q=>{const i=Math.min(N-1,Math.floor(q));return top(i)+(q-i)*(top(i+1)-top(i))};
-const go=i=>{i=Math.min(N,Math.max(0,i));if(still){scrollTo(0,top(i));return}const n=Math.abs(i-p);if(n<.002)return;walk={to:i,from:p,s:null,v:pv,d:Math.min(11,2.6+n*2.2)}};
+const go=(i,least=2.6)=>{i=Math.min(N,Math.max(0,i));if(still){scrollTo(0,top(i));return}const n=Math.abs(i-p);if(n<.002)return;
+  // Arriving fast, the walk is shorter instead of running past the stop and coming back.
+  const on=pv*(i-p)>0,d=Math.min(11,least+n*2.2),t=on?Math.max(.7,Math.min(d,2.4*n/Math.abs(pv))):d;walk={to:i,from:p,s:null,v:on?Math.sign(pv)*Math.min(Math.abs(pv),2.4*n/t):pv,d:t}};
 const signs=()=>{const i=here();if(i===shown)return;shown=i;const f=document.activeElement;nx.hidden=i===N;bk.hidden=i===0;nx.textContent=i===0?'Walk in':'Next: '+names[i+1];bk.setAttribute('aria-label',i?'Back to '+names[i-1]:'Back');if(f===nx&&nx.hidden)bk.focus();if(f===bk&&bk.hidden)nx.focus()};
 nx.onclick=()=>go(here()+1);bk.onclick=()=>go(here()-1);
 for(const e of['wheel','touchstart'])addEventListener(e,()=>{walk=null},{passive:true});
+// The hall never comes to rest between two stops. When a scroll, a swipe or an interrupted walk ends part of the way,
+// it carries on to the next stop in that direction. A very small movement goes back to where it began.
+let home=0,held=false,moved=0;addEventListener('touchstart',()=>{held=true},{passive:true});
+for(const e of['touchend','touchcancel'])addEventListener(e,ev=>{held=ev.touches.length>0;moved=performance.now()},{passive:true});
+for(const e of['scroll','wheel'])addEventListener(e,()=>{moved=performance.now()},{passive:true});
+let way=0,was=0;const settle=t=>{const q=target();if(Math.abs(q-was)>1e-4){way=Math.sign(q-was);was=q}if(walk)return;const n=Math.round(q);if(Math.abs(q-n)<.004){home=n;return}if(held||t-moved<170)return;go(Math.abs(q-home)<.06?home:way<0?Math.floor(q):Math.ceil(q),1.5)};
 addEventListener('keydown',e=>{if(!wanted()||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;const d={ArrowRight:1,PageDown:1,ArrowLeft:-1,PageUp:-1}[e.key];if(d){e.preventDefault();go(here()+d)}else if(['ArrowUp','ArrowDown','Home','End',' '].includes(e.key))walk=null});
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{if(!wanted())return;e.preventDefault();go({'#top':0,'#work':1,'#contact':N}[a.getAttribute('href')])}));
 // Every section stays readable to screen readers. Tabbing to a link in another section walks there.
@@ -331,7 +345,7 @@ function loop(t){if(!wanted())return;requestAnimationFrame(loop);
   if(want!==sharp){sharp=want;n=slow=sum=0;const v=sharp?best:pace[lv];if(v!==dpr){dpr=v;res()}}
   else if(last&&!sharp&&document.visibilityState==='visible'&&t>2500&&t-since>2500&&d<(lite?1500:200)&&++n>8){sum+=d;if(d>long)slow++;if(n>=(lite?28:53)){
     if(slow>(lite?9:18)&&lv>0){ceil=lv=lite&&sum>1200?0:lv-1;good=0;dpr=pace[lv];memo(dpr);res()}else if(slow<3&&lv<ceil&&++good>=2){lv++;good=0;dpr=pace[lv];memo(dpr);res()}else if(slow>=3)good=0;n=slow=sum=0}}
-  last=t;frame(dt,t/1000);signs()}
+  last=t;settle(performance.now());frame(dt,t/1000);signs()}
 performance.mark('hall-built');
 // Prepare every shader before showing anything, so neither the opening nor the walk stutters.
 const post=new T.Scene();if(bloom)for(const m of[bloom.materialHighPassFilter,...bloom.separableBlurMaterials,bloom.compositeMaterial,bloom.blendMaterial,bloom.basic])post.add(new T.Mesh(new T.PlaneGeometry(),m));
@@ -343,7 +357,7 @@ const maps=new Set();S.traverse(o=>{for(const m of[o.material].flat())for(const 
 for(const m of maps){if(lite)m.anisotropy=4;R.initTexture(m);await breathe()}performance.mark('hall-textures');
 if(!wanted())return;
 frame(0,0);document.documentElement.classList.add('on');performance.mark('hall-open');requestAnimationFrame(loop);
-full(F0map,aurex).then(()=>Promise.all([full(NDmap,nureDesk),full(NPmap,nurePhone)])).then(()=>full(F3map,portrait));
+Promise.all([full(NDmap,nureDesk),full(NPmap,nurePhone)]).then(()=>full(F0map,aurex)).then(()=>full(EDmap,eduApp)).then(()=>full(F3map,portrait));
 // Checks in development use this to jump to a stop.
 if(import.meta.env.DEV)Object.assign(window,{__lv:()=>[dpr,lv,ceil,pace,sharp],__res:v=>{dpr=v;res()},__frame:frame,__gl:R,__S:S,__at:v=>{scrollTo(0,yOf(v));p=v;pv=0;walk=null},__petals:petals,__words:words,__cam:cam,__go:(i,wind)=>{test=wind;const f=Math.floor(i),a=secs[f].offsetTop;scrollTo(0,i===N?1e6:a+(i-f)*secs[f].offsetHeight);p=target();pv=0;for(let k=0;k<40;k++)frame(.03,k*.03);return[p,R.info.render.calls,dpr]}});
 }

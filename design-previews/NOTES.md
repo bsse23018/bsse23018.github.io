@@ -28,8 +28,8 @@ Each stop has its own ayah on a marble lintel, with the meaning in English under
 | Stop | Ayah | English | Reference |
 | --- | --- | --- | --- |
 | Your name | بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ | In the name of Allah, the Most Gracious, the Most Merciful | 1:1 |
-| AUREX win | وَمَا تَوْفِيقِىٓ إِلَّا بِٱللَّهِ | And my success can only come from Allah | 11:88, part |
 | Nure Asmir | وَلِبَاسُ ٱلتَّقْوَىٰ ذَٰلِكَ خَيْرٌ | The clothing of righteousness – that is best | 7:26, part |
+| AUREX win | وَمَا تَوْفِيقِىٓ إِلَّا بِٱللَّهِ | And my success can only come from Allah | 11:88, part |
 | EduStream | ٱلَّذِى عَلَّمَ بِٱلْقَلَمِ | He who taught by the pen | 96:4 |
 | Tayyab Chat | وَقُولُوا۟ لِلنَّاسِ حُسْنًا | Speak good words to all people | 2:83, part |
 | Experience | وَأَن لَّيْسَ لِلْإِنسَـٰنِ إِلَّا مَا سَعَىٰ | That man can have nothing but what he strives for | 53:39 |

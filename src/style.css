@@ -53,6 +53,7 @@ button,.btn{display:inline-block;margin-top:24px;font:560 calc(17px*var(--k,1))/
 .end{width:min(620px,46vw)}
 .end nav{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin-top:8px}
 .end .btn{margin:0}
+.end .edu{margin:.7em 0 26px;font-size:.92em}
 @media(max-aspect-ratio:4/5){header{padding:20px var(--pad)}header nav{gap:14px}
 .t,.t.r{left:var(--pad);right:var(--pad);width:auto;max-width:620px;bottom:88px}
 .steps{left:var(--pad);bottom:20px;justify-content:flex-end}#back:not([hidden]){margin-right:auto}
