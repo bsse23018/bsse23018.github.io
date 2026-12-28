@@ -34,7 +34,7 @@ main{position:relative;z-index:2}section{height:170vh;position:relative}section:
 .t.r{left:auto;right:var(--pad)}
 .t:not(.hero){text-shadow:0 1px 10px rgba(5,15,20,.9)}
 .t button,.t .btn{text-shadow:none}
-.t:before{content:"";position:absolute;z-index:-1;inset:calc(var(--up)*-1) -14vw -90px calc(var(--pad)*-1);background:linear-gradient(270deg,transparent,rgba(5,15,20,.84) 16vw);-webkit-mask:linear-gradient(transparent,#000 min(150px,calc(var(--up) + 70px)));mask:linear-gradient(transparent,#000 min(150px,calc(var(--up) + 70px)));pointer-events:none}
+.t:before{content:"";position:absolute;z-index:-1;inset:calc(var(--up)*-1) -14vw -120px calc(var(--pad)*-1);background:linear-gradient(270deg,transparent,rgba(5,15,20,.84) 16vw);-webkit-mask:linear-gradient(transparent,#000 min(150px,calc(var(--up) + 70px)));mask:linear-gradient(transparent,#000 min(150px,calc(var(--up) + 70px)));pointer-events:none}
 html.gl .hero{bottom:5vh;width:min(680px,60vw);text-shadow:0 0 18px #08161d,0 0 6px #08161d}html .hero:before{display:none}
 .gl .hero h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}h1{font-size:12vw;line-height:1}
 h2{font-weight:560;font-size:calc(clamp(32px,3.7vw,60px)*var(--k,1));line-height:1.06;letter-spacing:-.03em;margin-bottom:.42em;text-wrap:balance}
@@ -49,7 +49,7 @@ button,.btn{display:inline-block;margin-top:24px;font:560 calc(17px*var(--k,1))/
 .steps{position:fixed;z-index:4;right:var(--pad);bottom:clamp(12px,2.9vh,26px);display:flex;gap:12px}
 .steps button{margin:0;padding:13px 20px}
 .steps [hidden]{display:none}
-.t.r:before{inset:calc(var(--up)*-1) calc(var(--pad)*-1) -90px -14vw;background:linear-gradient(90deg,transparent,rgba(5,15,20,.88) 16vw)}
+.t.r:before{inset:calc(var(--up)*-1) calc(var(--pad)*-1) -120px -14vw;background:linear-gradient(90deg,transparent,rgba(5,15,20,.88) 16vw)}
 .end{width:min(620px,46vw)}
 .end nav{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;margin-top:8px}
 .end .btn{margin:0}

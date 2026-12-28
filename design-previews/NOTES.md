@@ -105,7 +105,17 @@ Design ideas not done yet:
 - When nothing moves except lamps, dust and sky, the hall draws every second frame to save battery.
 - When the content changes, also update `public/llms.txt`, the dates in `public/sitemap.xml` and the `application/ld+json` block in `index.html`.
 - The site that was live before this one is commit `adefd2390a451686d7537e420bf12579e44e37cc` on the `gh-pages` branch.
-- While the visitor stands still, the floor's reflection is kept and refreshed only now and then. It is live while walking.
+- While the visitor stands still, the floor's reflection is kept and refreshed only now and then. It is live while walking. A phone holds it completely while standing still.
+- The hall opens once everything visible from the entrance is ready. EduStream, Tayyab Chat, the portrait and the layout of the later ayat are prepared just after (`later()` in `src/hall.js`).
+- All light is baked. `src/light.js` holds the one shader every surface uses; nothing is lit live. `bake.py` then `pack.py` in `design-previews/baked-light/` work the light out again (needed if the arches, lamps or sun change), about a minute.
+- Fixed shapes and the measured layout of the ayat are made ahead of time: `npm run cook` writes `src/img/shapes.bin`. Run it after changing a shape, an ayah or its size. Faces that cannot be seen from the walk or in the floor are left out.
+- Fewer triangles, same look: arch curves use 8 better placed points per cusp, roses beyond 24 m use a lighter flower, hidden undersides and backs are gone, and repeated parts already walked past are not drawn (`repeat` and `ahead` in `src/shapes.js`). At the entrance a phone draws about 89,000 triangles instead of 168,000, and at the last stop 23,000 instead of 108,000.
+- On phones the floor mirrors flat pictures of the arches, walls, lamps and exhibits, each standing in its true place, so the reflection still moves with the visitor. Petals, the name, the video queue and the chat screens are mirrored live. `npm run cook` takes the pictures and `design-previews/baked-light/mirror.py` packs them into `src/img/mirror.webp`: run both after changing how the hall or an exhibit looks.
+- Three shared shaders serve every surface (`share` and `bake` in `src/light.js`); differences are settings, not new shaders. Each extra shader costs a phone 0.1 to 0.25 s on a first visit. `early` asks for them before the hall is built.
+- Every optimisation, with its before and after numbers, is recorded in `design-previews/LEARNING.md`. Add to it with each new one.
+- Opening sooner: `index.html` starts the downloads first, then tests the graphics card on the same canvas the hall draws on. Pictures unpack away from the main thread (`unpack` in `src/light.js`), shaders of the building start while the rest is still being made (`begin` in `src/hall.js`), and the texts of the other stops are fitted after the hall is open.
+- On phones the floor's mirror holds the finished picture, so each surface needs one shader instead of two.
+- Tried and left out: fewer petals on phones (not measurably smoother), WebAssembly (the petals' movement is about 1% of the work).
 - `npm run deploy` now builds first. It publishes to the `bsse23018` GitHub account, so that account must be the active one (`gh auth status` shows it).
 - The site is live but kept out of search results for now. To open it to search: remove the `noindex` line in `index.html`, move the files in `design-previews/search-later/` back to `public/`, and deploy.
 - Sharpness: standing still uses the screen's full resolution (up to 2x). Walking uses the sharpest level the device can keep smooth, can climb back up, and is remembered for the next visit.

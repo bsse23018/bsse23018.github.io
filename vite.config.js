@@ -12,7 +12,7 @@ const fewerTrips = {
       const files = Object.values(bundle);
       const hall = files.find((f) => f.type === "chunk" && f.name === "hall");
       html = html.replaceAll("%HALL%", "/" + hall.fileName);
-      for (const [mark, name] of [["%WIDE%", "door-wide"], ["%TALL%", "door-tall"]]) {
+      for (const [mark, name] of [["%WIDE%", "door-wide"], ["%TALL%", "door-tall"], ["%SHAPES%", "shapes-"], ["%LIGHT%", "light-"]]) {
         html = html.replaceAll(mark, "/" + files.find((f) => f.fileName.includes(name)).fileName);
       }
       return html.replace(/<link rel="stylesheet"[^>]*href="\/([^"]+)"[^>]*>/g, (tag, name) => {

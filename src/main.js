@@ -1,6 +1,8 @@
 // The 3D hall loads only where it can run. Anywhere else the page stays plain, readable HTML.
 // plain() lives in index.html, so the way back to the plain page never depends on this file.
 const root = document.documentElement;
+// index.html has already started the graphics card on this canvas.
+if (window.hallCanvas) document.getElementById('gl').replaceWith(window.hallCanvas);
 
 if (root.classList.contains('gl')) {
   import('./hall.js')
