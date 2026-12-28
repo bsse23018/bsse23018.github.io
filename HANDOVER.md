@@ -44,7 +44,7 @@ npm run deploy    build and publish
 |---|---|---|
 | A sentence, link or job | `index.html` | Update `public/llms.txt` too. Look at that stop on a phone size: long text shrinks to stay clear of the ayah, but only to about two thirds |
 | The resume | `design-previews/resume/resume.html` | `node tools/resume.mjs` makes a draft to look at, `node tools/resume.mjs publish` writes `public/resume.pdf` |
-| A photo or screenshot | Same name and shape in `src/img/`, as WebP | `aurex` and `nure-desktop` have a small `-far` copy, shown first: replace both. Then `cook` (below) |
+| A photo or screenshot | Same name and shape in `src/img/`, as WebP | `aurex` and `nure-desktop` have a small `-far` copy, shown first. The four pictures of the plain page also have a `-720` copy, 720 pixels wide. Replace every copy. Then `cook` (below) |
 | The picture shown when the link is shared | `public/share.jpg`, 1200×630 | |
 | An ayah or its translation | **Both** `index.html` and the list `Q` in `src/hall.js` | Check it letter by letter against Tanzil or Quran.com, then `cook`. The sources are listed in NOTES.md |
 | Shape or place of an arch, frame or exhibit | `src/hall.js`, `src/mughal.js` | `cook` |
@@ -125,7 +125,7 @@ The live site follows within a minute or two. A visitor's device keeps old files
 - **Domain:** `tayyabnasir.me` is renewed where it was bought. Whoever holds that account controls the address.
 - **Hosting:** give them access to the repository, or let them copy it. Any static host works: upload `dist/`.
 - **HTTPS:** "Enforce HTTPS" is still off in the repository's Pages settings. Turning it on is recommended.
-- **Search engines:** open since 28 December 2026. When projects or jobs change, also update `public/llms.txt`, the date in `public/sitemap.xml`, and the `application/ld+json` block in `index.html`. To hide the site again, put `<meta name="robots" content="noindex">` in the head of `index.html`; do not block it in `robots.txt`, or search engines cannot read that line.
+- **Search engines:** open since 28 December 2026. When projects or jobs change, also update `public/llms.txt`, the date in `public/sitemap.xml`, and the `application/ld+json` block in `index.html`. Its `dateModified` needs the time and time zone too, such as `2026-12-28T10:30:00+05:00`. To hide the site again, put `<meta name="robots" content="noindex">` in the head of `index.html`; do not block it in `robots.txt`, or search engines cannot read that line.
 - **Fonts:** their licence is in `public/fonts-licence.txt`.
 
 ## Not done yet

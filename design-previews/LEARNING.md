@@ -416,6 +416,16 @@ Without the internet (files on the same laptop), about 2.0 s:
 - **Change:** `whole()` in `src/shapes.js` brings everything back before the photographs. Checked by eye against the live picture; the ready-made shapes came out byte for byte the same.
 - **Lesson:** a speed trick made for the visitor's view is wrong for any other view. Run the instructions you write down.
 
+### 53. Smaller pictures for the plain page
+- **Found by** Google PageSpeed on 28 December 2026: three pictures were larger than shown, 204 KB too much. Its test machine saw the plain page, the one without 3D.
+- **Change:** a copy 720 pixels wide of the four pictures on the plain page. The browser picks the size that fits the screen (`srcset`).
+- **Numbers:** the four pictures 359 → 150 KB on a phone screen of ordinary sharpness and on a laptop. Very sharp screens still take the large ones.
+- **The hall is unchanged:** checked at laptop and phone size, it uses only its own full-size pictures. The site's folder grows by 150 KB, which hall visitors do not download.
+
+### 54. Two PageSpeed notes that need no change
+- **"Use efficient cache lifetimes, 592 KB":** GitHub Pages tells browsers to keep files for 10 minutes only, and this cannot be changed there. The service worker already keeps the files on the device, so a return visit does not download them again.
+- **"Network dependency tree, 600 ms":** page, small script, hall. Where 3D can run, the page already asks for the hall's code at once, without waiting for the small script.
+
 ---
 
 ## What each stage did to the size
