@@ -3,6 +3,7 @@
 // its true place, so the reflection still moves correctly with the visitor. Only what really changes is mirrored live.
 import * as T from 'three';
 import {unpack} from './light.js';
+import {whole} from './shapes.js';
 import url from './img/mirror.webp';
 export const fetchMirror=()=>unpack(url);
 export const AW=1024,AH=872;
@@ -49,7 +50,7 @@ export function photograph({R,S,shell,slabs,lampSet,ends,groups,END,CW,CH,hidden
   const shot=(name,only,w,h,pos,look,up,depth)=>{const[X,Y,W,H]=AT[name],K=3,t=new T.WebGLRenderTarget(W*K,H*K,{samples:4,colorSpace:T.SRGBColorSpace,internalFormat:'RGBA8'});t.isXRRenderTarget=true;for(const[o]of all)o.visible=only.includes(o);
     const q=new T.OrthographicCamera(-w/2,w/2,h/2,-h/2,0,depth);q.up.set(...up);q.position.set(...pos);q.lookAt(...look);q.layers.enable(1);S.updateMatrixWorld(true);R.setRenderTarget(t);R.clear();R.render(S,q);const b=new Uint8Array(W*K*H*K*4);R.readRenderTargetPixels(t,0,0,W*K,H*K,b);R.setRenderTarget(null);t.dispose();
     const i=new ImageData(W*K,H*K);for(let y=0;y<H*K;y++)i.data.set(b.subarray((H*K-1-y)*W*K*4,(H*K-y)*W*K*4),y*W*K*4);const e=document.createElement('canvas');e.width=W*K;e.height=H*K;e.getContext('2d').putImageData(i,0,0);g.imageSmoothingQuality='high';g.drawImage(e,X,Y,W,H)};
-  const hall=[...shell],Yc=CH/2;for(const[o,,,e]of slabs){o.material.color.set(0xffffff);o.material.emissiveIntensity=e}
+  whole();const hall=[...shell],Yc=CH/2;for(const[o,,,e]of slabs){o.material.color.set(0xffffff);o.material.emissiveIntensity=e}
   shot('cross',hall,CW,CH,[0,Yc,-9.45],[0,Yc,-20],[0,1,0],1);shot('left',hall,8,CH,[-4.9,Yc,-6],[-20,Yc,-6],[0,1,0],.68);shot('right',hall,8,CH,[4.9,Yc,-6],[20,Yc,-6],[0,1,0],.68);
   shot('roof',hall,CW,8,[0,8.1,-6],[0,20,-6],[0,0,1],1.3);shot('slab',[slabs[0][0]],7,1.9,[0,5.56,-1],[0,5.56,-9],[0,1,0],2);shot('lamp',lampSet,.6,2.44,[0,7.92,-5],[0,7.92,-9],[0,1,0],2);
   shot('end',ends,CW,CH,[0,Yc,END+.5],[0,Yc,-200],[0,1,0],2.5);

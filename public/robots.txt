@@ -1,3 +1,4 @@
-# Crawling stays allowed so search engines can read the noindex note in the page.
 User-agent: *
 Allow: /
+
+Sitemap: https://tayyabnasir.me/sitemap.xml

@@ -33,6 +33,8 @@ export const repeat=(parent,g,m,ms)=>{g.computeBoundingBox();let side=1/0;const 
 // Something x to the side can only be seen from as far back as the widest corner of the view reaches it. The mirror looks the same way.
 export const ahead=cam=>{let wide=0;for(const[x,y]of[[-1,-1],[1,-1],[-1,1],[1,1]]){ray.set(x,y,.5).applyMatrix4(cam.projectionMatrixInverse).transformDirection(cam.matrixWorld);wide=Math.max(wide,ray.z<-.05?Math.abs(ray.x/ray.z):1e9)}
   const{x,z}=cam.position;for(const[o,near,side]of lines){const end=z-Math.max(0,side-Math.abs(x)-.1)/wide;let n=near.length;while(n&&near[n-1]>end)n--;o.count=n;o.visible=n>0}};
+// Every one of them again, for the pictures "npm run cook" takes from other places.
+export const whole=()=>{for(const[o,near]of lines){o.count=near.length;o.visible=true}};
 export const shape=(key,make,seen)=>{let g=kept.get(key);if(!g){g=make();if(seen)g=cut(g,seen);kept.set(key,g);if(cooking)made.set(key,g)}return g};
 export const note=(key,make)=>notes[key]??(notes[key]=make());
 if(cooking)window.__cook=async()=>{const out=[],shapes=[];

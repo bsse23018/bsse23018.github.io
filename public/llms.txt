@@ -1,0 +1,29 @@
+# Tayyab Nasir
+
+> Tayyab Nasir (also Muhammad Tayyab) is a software engineer in Lahore, Pakistan, building web, cloud and mobile products with Next.js, AWS, Flutter and Firebase. Open to remote and contract work.
+
+This site is a single page: https://tayyabnasir.me/. It is drawn as a walk through a Mughal arcade in 3D, and all of its text is also in the page's HTML.
+
+## Work
+
+- [Nure Asmir](https://nureasmir.com/): client work. The whole online shop of a menswear brand in Lahore, with more than 250 products, and the admin the owner runs it from. Stock is held the moment someone orders, so the last piece is never sold twice. Next.js, TypeScript and Cloudflare.
+- [CivicConnect](https://www.codersden.dev/): first of 45 teams at AUREX '26, Bahria University's national web development competition, May 2026, with the three-person team Coders Den. People report city problems, apply for permits and follow the reply, in English or Urdu. Next.js, TypeScript and Firebase.
+- [EduStream](https://github.com/bsse23018/edustream_sdc_project): a video learning app built by two people with Flutter and AWS. Uploads wait in an Amazon SQS queue and an EC2 worker makes each thumbnail with FFmpeg.
+- [CyberShield](https://github.com/bsse23018/ML_Project): network intrusion detection by a team of two. Random Forest, then XGBoost for rare attacks, on the CICIDS2017 dataset. Runs offline on Android with ONNX Runtime.
+- [Tayyab Chat](https://tayyab-chat.web.app/): real-time messaging for web, iOS and Android from one Flutter codebase, with Firestore and Cloud Functions.
+
+## Experience
+
+- Freelance Software Engineer, Remoxin Enterprise, June to August 2026: a mobile app for quality control in a factory
+- Teaching Assistant, Information Technology University, Lahore, since February 2026: Cloud Computing, before that Object-Oriented Programming
+- Flutter Development Intern, Granjur Technologies, June to August 2025
+
+## Education
+
+- BS Software Engineering, Information Technology University, Lahore, graduating 2027
+
+## Links
+
+- [Resume (PDF)](https://tayyabnasir.me/resume.pdf)
+- [LinkedIn](https://www.linkedin.com/in/tayyab-nasir-41a0b6213)
+- [GitHub](https://github.com/MuhammadTayyabNasir)

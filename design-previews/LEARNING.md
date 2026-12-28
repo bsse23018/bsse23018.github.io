@@ -384,6 +384,40 @@ Goal: on the A12s a new visitor should see the hall within 4 seconds. All times 
 
 ---
 
+## Part 11. Live, and why the laptop does not open in 1 second (28 December 2026)
+
+### 49. The new version on the real internet
+- **Published** 28 December 2026. Every published file checked was the same as the build.
+- **Laptop (Intel UHD 620, on battery):** a first visit opens in **3.8 s**, a return visit in **1.4 s**.
+- **Why a return visit is faster:** the browser already has the files and the finished shaders (entry 48 explains why shaders cannot be sent along).
+
+### 50. Where the laptop's time goes
+Without the internet (files on the same laptop), about 2.0 s:
+
+| Stage | Time |
+|---|---|
+| Page and code start | 0.55 s |
+| Light and shapes arrive | 0.15 s |
+| Setting up, fonts | 0.13 s |
+| Building the hall | 0.2 s |
+| Waiting for shaders | 0.4 s |
+| Drawing the first frame | 0.55 s |
+
+- On the live site, 2.1 s of the 3.8 s pass before the hall's code runs. Most of that is download.
+- **So 1 second is not realistic for a first visit**: without any internet time it still takes 2 s. The next things to shorten are the first frame and the wait for shaders. Not started.
+
+### 51. A tool that measures the real phone
+- `npm run build`, then `node tools/phone-test.mjs` with an Android phone on USB. It forces true first visits, prints each stage and the fps of six walks, and cleans up.
+- **Numbers on the A12s after Part 10:** opens in 3.3 and 3.2 s. The walks ran at 32, 32, 32, 35, 31 and 37 fps, so all six are above 30.
+
+### 52. A fault found while testing the handover steps
+- **Problem:** `npm run cook` photographs the hall for the phone's reflection. The hall had learned to skip what the visitor has walked past, and the photographs skipped it too. The new picture lost the arch patterns and a lattice window.
+- **The live site was never wrong:** its picture was taken before the skipping was added. The next change to the hall would have broken it.
+- **Change:** `whole()` in `src/shapes.js` brings everything back before the photographs. Checked by eye against the live picture; the ready-made shapes came out byte for byte the same.
+- **Lesson:** a speed trick made for the visitor's view is wrong for any other view. Run the instructions you write down.
+
+---
+
 ## What each stage did to the size
 
 | Version | Unzipped | Zipped |
@@ -414,5 +448,5 @@ Goal: on the A12s a new visitor should see the hall within 4 seconds. All times 
 
 - A weaker phone than the A12s, such as the Samsung A10s: not tested.
 - Opening over a real mobile connection: not measured on the phone.
-- The first walk on the A12s is just under 30 fps.
+- On the laptop, the first frame (about 0.55 s) and the wait for shaders (0.4 s).
 - Building the hall takes about 0.8 s on the A12s. Parts of the garden, exhibits and patterns could also be made ahead of time.
