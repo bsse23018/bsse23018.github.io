@@ -11,12 +11,46 @@ A learning record of the 3D Mughal hall at tayyabnasir.me, from the first draft 
 - **"Hall opens"** was counted two ways. "From code start" begins when the hall's own code runs. "From tap" also includes the page and the code download, so it is longer.
 - fps = frames a second (higher is better). ms per frame = work for one frame (lower is better; 30 fps allows 33 ms).
 - "Not measured" means exactly that. No number was guessed.
+- **"Live site" in Parts 4 to 10** means the first 3D version, published on 23 December 2026. It was replaced on 28 December 2026.
+
+## The whole journey on one page
+
+Three versions, from the base to now:
+
+| | Old site (May 2026) | First 3D hall (23 December) | Now (28 December) |
+|---|---|---|---|
+| What it is | React page with a 3D background | Walk through a Mughal arcade | The same walk, prepared ahead of time |
+| Hall opens, real A12s, first visit, without internet time | no hall | 9.2 to 9.8 s | **3.1 s** |
+| Walking, real A12s | no hall | 29 fps | **31 to 37 fps** |
+| Hall opens, laptop on the real internet | no hall | not measured the same way | **3.8 s first visit, 1.4 s return** |
+| Triangles at the entrance, phone, without reflection | no hall | 168,000 | **89,000** |
+| JavaScript, zipped | 306 KB | 165 KB | 176 KB |
+| Whole site, unzipped / zipped | 1.58 / 0.74 MB | 2.09 / 1.60 MB | 2.46 / 1.96 MB |
+
+- The new site is larger as a folder, because light, shapes and the reflection are now made before publishing and shipped. That is the trade: more bytes, much less work for the device.
+- The old site's speed was not measured before it was replaced, so no speed-up is claimed against it.
+
+Every optimisation by type, with its entry number:
+
+| Type | Entries |
+|---|---|
+| Fewer bytes | 4 photos and fonts, 4b no React, 19 packed shapes, 53 smaller pictures |
+| Work done before publishing | 18 baked light, 19 shapes and ayat layout, 33 flat pictures for the reflection |
+| Fewer things to draw | 5 one shape many times, 21 hidden faces, 25 to 28 fewer triangles, 29 nothing behind the visitor |
+| Less work per pixel | 1 lights and materials, 2 glow and floor, 10 sharpness that adapts, 13 phones draw straight to the screen |
+| Less work at rest | 7 half as often, 15 frozen reflection |
+| Shaders | 20 one per surface, 40 start early, 43 to 45 a few shared ones that start first, 46 hidden waits |
+| Opening order | 6 small pieces, 8 picture first, 14 entrance first, 34 to 39 start, unpack and fit in a better order, 47 patterns off the graphics chip |
+| Return visits | 9 files kept on the device |
+| For devices without 3D | 11 plain page, 53 smaller pictures |
+| Sharp text | 3 ayat on their own layer |
+| Tried or considered, not used | 16, 17, 22, 23, 24, 30, 48, 59 |
 
 ## Where it stands (28 December 2026)
 
-Live site against the new version, simulated phone. The new version went live on 28 December 2026; "Live site" means the one before it.
+The first 3D version against the new one, simulated phone.
 
-| | Live site | New version | Change |
+| | 23 December | New version | Change |
 |---|---|---|---|
 | Hall opens, from tap (4 pairs of runs) | 5.6 s | 3.8 s | about 1.5 s sooner |
 | Walking, average (3 runs each) * | 37 fps | 50 fps | 35% faster |
@@ -33,6 +67,15 @@ The table above is the simulated phone, before Part 10.
 \* Measured just before the last step (entries 34 to 40). That step left walking speed unchanged: 54.5 fps after it, 53 to 54 before it.
 
 ---
+
+## Part 0. The base: the old site (May 2026)
+
+### 0. Where it started
+- **What it was:** a React page with Framer Motion animations, Tailwind styles and a decorative 3D background (React Three Fiber). It is kept whole in `old-site/`.
+- **Numbers:** one JavaScript file of 1.09 MB, 306 KB zipped. Styles 24 KB, 4.5 KB zipped. The whole site 1.58 MB, 0.74 MB zipped.
+- **Speed:** opening time and fps were not measured before it was replaced.
+- **For search engines:** two `<title>` tags, no `<h1>`, and a page that stayed empty until all the JavaScript had run.
+- **Why it was replaced:** the design, not the speed. The new hall is far more to draw, so everything below is about paying for that.
 
 ## Part 1. The first draft (23 December 2026)
 
@@ -122,7 +165,7 @@ The table above is the simulated phone, before Part 10.
 - **Change:** when a phone visitor stops, the floor gets one last clean reflection and keeps it. Standing still aims for 30 fps.
 - **Numbers:** reflection redraws at rest: 2 to 3 a second → 0.
 
-### 16. Tried: `willReadFrequently` canvases. Dropped
+### 16. Tried: `willReadFrequently` canvases. Dropped here, used later in entry 47
 - **Idea:** keep the pattern drawings in normal memory instead of on the graphics chip.
 - **Numbers:** slower, 10.5 to 11 s against 4.7 to 6.8 s.
 
@@ -428,19 +471,52 @@ Without the internet (files on the same laptop), about 2.0 s:
 
 ---
 
+## Part 12. Search engines, and what the scores mean (28 December 2026)
+
+### 55. All words are in the page itself
+- **Change:** every word is ordinary HTML, ready before any script runs (static, made once and served as it is). The old site showed nothing without its JavaScript.
+- **Why it works:** search engines and AI tools read the page at once, and it is also the page for devices without 3D.
+
+### 56. Opened to search
+- **Before:** a `noindex` line kept the site out of search results on purpose until it was finished. It cost points: Lighthouse's SEO score was 66.
+- **Change:** the line is gone. `robots.txt` allows everyone and names the site map, `sitemap.xml` lists the page, and `llms.txt` gives AI tools a short summary.
+- **Checked:** the page answers normally to the names of Google's, Bing's, OpenAI's, Anthropic's and Perplexity's crawlers.
+- **Not known yet:** the place in search results. That takes days to weeks.
+
+### 57. Details that Google and Bing pointed out
+- **Google's test:** the profile data is valid. One small note, `dateModified` had no time and time zone. Fixed.
+- **Bing's report:** two titles and no `<h1>`. Both belong to the **old** site, which Bing still remembered. The new page has one of each.
+- **Description:** 171 → 148 characters, because search results cut it at about 160.
+
+### 58. PageSpeed: 98 on a phone, and an honest reading
+- **Numbers:** performance on a phone 98, everything else 100, as reported by the owner on 28 December 2026, before entry 53 was live.
+- **What it measured:** the plain page, not the 3D hall, most likely because Google's test machine has no graphics card. In entry 12 the hall itself was measured on this laptop: 66 on a phone, 73 on a computer.
+- **Lesson:** never quote the 98 as the hall's speed. For the hall, use the A12s and laptop numbers.
+
+### 59. Ideas that were discussed and not built
+- **A fixed limit of 30 fps on phones:** 30 is the aim, not a lock. A lock does not help the moments below 30, and it does not make the hall open sooner. It would save heat and battery, so it can still be useful.
+- **Drawing only what changes while walking:** when the camera moves, every pixel changes, so nothing can be kept. At rest it would work, but there the speed is already fine.
+- **One fixed reflection while walking:** it would slide with the floor like a sticker. Entries 15 and 33 took the useful half: frozen at rest, cheap flat pictures while moving.
+- **Moving the whole hall to a second processor thread:** a large rebuild with an uncertain gain, because the longest wait was the graphics chip. Unpacking pictures does happen in the background (entry 35).
+- **Blurring the background while walking:** not built and not measured.
+
+---
+
 ## What each stage did to the size
 
 | Version | Unzipped | Zipped |
 |---|---|---|
-| Live site | 2.09 MB | 1.60 MB |
+| Old site, before the hall | 1.58 MB | 0.74 MB |
+| First 3D version | 2.09 MB | 1.60 MB |
 | + baked light and ready-made shapes | 2.19 MB | 1.71 MB |
 | + fewer triangles | 2.19 MB | 1.70 MB |
 | + phone reflection | 2.29 MB | 1.79 MB |
 | + opening sooner | 2.29 MB | 1.79 MB |
 | + shared shaders | 2.29 MB | 1.79 MB |
+| + smaller extra pictures, search files, new resume | 2.46 MB | 1.96 MB |
 
-- The hall's code is 621 KB, or 171 KB zipped. Pictures and fonts hardly shrink, because they are already compressed.
-- These are whole folders. A visitor downloads only part of that: on the live site about 400 KB to open the hall and 890 KB for a full visit.
+- The hall's code is 625 KB, or 175 KB zipped. Pictures and fonts hardly shrink, because they are already compressed.
+- These are whole folders. A visitor downloads only part of that: in the first 3D version about 400 KB to open the hall and 890 KB for a full visit.
 
 ## Lessons worth repeating in an interview
 
@@ -452,7 +528,8 @@ Without the internet (files on the same laptop), about 2.0 s:
 6. **A smaller part is not always a faster whole.** The new reflection was far lighter and gave no fps by itself.
 7. **Test fairly.** Run old and new in turns, on the same power, with nothing else running. One reading of 27 against 43 fps was only another test running at the same time.
 8. **Test on the real device.** The simulation hid the biggest cost and gave the wrong answer about one fix.
-9. **Write down what failed.** Fewer petals, WebAssembly and `willReadFrequently` all sounded right and were not.
+9. **Write down what failed, and why.** Fewer petals and WebAssembly sounded right and were not. `willReadFrequently` failed in the simulation and was a large gain on the real phone, and only the note about it brought it back.
+10. **Know which visit and which page was measured.** First or return visit, 3D hall or plain page: each gives a different number.
 
 ## Still open
 

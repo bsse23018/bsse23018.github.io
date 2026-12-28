@@ -123,4 +123,4 @@ Design ideas not done yet:
 - Computers without a graphics card start on the plain page, with a button into the hall.
 
 ## Phones
-Touch screens under 900 px draw the hall straight to the screen (`lite` in `src/hall.js`): full screen pixels when standing still, never below 1.1 while walking, painted lamp glow instead of the bloom effect, two moving lamp lights instead of three. Add `?lite` to the address to see that version on a computer. Reason: on a Samsung A12s the first version dropped to 0.75 and looked blurred.
+Touch screens under 900 px draw the hall straight to the screen (`lite` in `src/hall.js`): full screen pixels when standing still, never below 1.1 while walking, painted lamp glow instead of the bloom effect. All light is baked, so there are no moving lights any more. Add `?lite` to the address to see that version on a computer. Reason: on a Samsung A12s the first version dropped to 0.75 and looked blurred.
