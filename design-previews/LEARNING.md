@@ -112,6 +112,23 @@ The table above is the simulated phone, before Part 10.
 - **Problem:** each separate thing costs a "draw call", an instruction from the processor to the graphics chip.
 - **Change:** lamps, arches, petals, flowers and trees are one shape each, drawn many times in a single call. Exhibit parts that share a material, and the six roof beams, are joined into one.
 - **Numbers:** draw calls at the entrance 401 → 229 → 165 or fewer. Instancing alone saves about 94% of the calls that separate copies would need (about 18 times fewer).
+- **What is reused, and how often** (counted in the code on 29 December 2026):
+
+| Made once | Used |
+|---|---|
+| Arch across the hall, with its trim | 13 times |
+| Side section: an arch on the left and one on the right, with trim | 14 times, so 28 arches |
+| Hanging lamp | 12 times |
+| Mosque outside | 4 times |
+| Cypress tree | 64 times |
+| Garden kiosk | 16 times |
+| Petal | 430 times |
+| Rose and leaf | every flower on the exhibits; only size, angle and colour differ |
+| Block in the EduStream queue | up to 150 times |
+| Layer that gives the name its depth | 16 times, 8 on phones |
+| Exhibit stand, rounded box, picture frame, phone | one recipe each, called with other sizes |
+
+- **The same idea elsewhere:** one 8-metre section of baked light serves the whole hall (entry 18), one picture of an arch serves its every reflection (entry 33), and three shaders serve every surface (entry 43).
 
 ### 6. Building in small pieces
 - **Change:** the code pauses between building steps (`scheduler.yield`), and shaders and pictures are prepared before the hall shows.
@@ -502,6 +519,19 @@ Without the internet (files on the same laptop), about 2.0 s:
 
 ---
 
+## Part 13. The code in small files (29 December 2026)
+
+### 60. Splitting the code without slowing it down
+- **Before:** five large files. `hall.js` alone was 437 dense lines in one function, so every change meant searching through all of it.
+- **Change:** 51 files named after what they hold, with `hall.js` as the table of contents. The build still joins them into one file, so a visitor downloads no extra files.
+- **Size:** the hall's code went from 625 to 631 KB, or 174.6 to 178.0 KB zipped (+3.4 KB). Clear names inside shared objects cannot be shortened by the build.
+- **Speed:** no slower. First visit on the laptop, without internet time, the middle of 8 turns each: 2.07 s before, 1.88 s after. The turns differed by more than that, so it is not counted as a gain. The A12s was not measured again.
+- **Proof that nothing changed:** both versions were walked with the same clock and the same "random" numbers, and 14 moments were pictured on each of two screens. At first three.js's random IDs shifted the flowers; with those set apart, the pictures matched to a few pixels, apart from differences the old version also shows against itself.
+- **What the pictures caught:** one real mistake, a wrongly rounded inner edge on the two picture frames, which no error message had shown. Comparing the ready-made shapes caught a second one: a changed name made the two frames be built on the spot instead of read from the file.
+- **Names above this entry:** older entries may name files that have moved. `mughal.js` became `building/patterns.js`, `exhibits/` and `outside/`; `light.js`, `mirror.js` and `shapes.js` are now in `graphics/`.
+
+---
+
 ## What each stage did to the size
 
 | Version | Unzipped | Zipped |
@@ -515,7 +545,7 @@ Without the internet (files on the same laptop), about 2.0 s:
 | + shared shaders | 2.29 MB | 1.79 MB |
 | + smaller extra pictures, search files, new resume | 2.46 MB | 1.96 MB |
 
-- The hall's code is 625 KB, or 175 KB zipped. Pictures and fonts hardly shrink, because they are already compressed.
+- The hall's code is 631 KB, or 178 KB zipped. Pictures and fonts hardly shrink, because they are already compressed.
 - These are whole folders. A visitor downloads only part of that: in the first 3D version about 400 KB to open the hall and 890 KB for a full visit.
 
 ## Lessons worth repeating in an interview

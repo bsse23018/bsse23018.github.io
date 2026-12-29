@@ -1,4 +1,8 @@
 import { defineConfig } from "vite";
+import { readFileSync } from "node:fs";
+
+// The version of the site is kept in one place: package.json.
+const { version } = JSON.parse(readFileSync(new URL("./package.json", import.meta.url), "utf8"));
 
 // Puts the small stylesheet inside the page and names the hall's file there,
 // so a first visit needs fewer trips to the server.
@@ -8,6 +12,7 @@ const fewerTrips = {
   transformIndexHtml: {
     order: "post",
     handler(html, { bundle }) {
+      html = html.replace("%VERSION%", version);
       if (!bundle) return html;
       const files = Object.values(bundle);
       const hall = files.find((f) => f.type === "chunk" && f.name === "hall");

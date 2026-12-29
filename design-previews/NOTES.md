@@ -88,9 +88,9 @@ Design ideas not done yet:
 - [ ] The opening name in marble or brass
 
 ## In the real site (23 December 2026)
-- The approved design now lives in `index.html` and `src/` (`main.js`, `hall.js`, `mughal.js`, `style.css`). The words are in `index.html`.
+- The approved design now lives in `index.html` and `src/`, whose folders are explained in `HANDOVER.md`. The words are in `index.html`.
 - The previous site is kept whole in `old-site/`. The preview files here are unchanged.
-- An ayah's wording is in two places that must match: `index.html` and the list `Q` in `src/hall.js`.
+- An ayah's wording is in two places that must match: `index.html` and the stop's file in `src/stops/`.
 - Devices without 3D get the same words, ayat and pictures as a plain page.
 - `public/CNAME` keeps tayyabnasir.me connected when the site is deployed with `npm run deploy`. Run `npm run build` first.
 - `public/share.jpg` is the picture shown when the link is shared.
@@ -106,14 +106,14 @@ Design ideas not done yet:
 - When the content changes, also update `public/llms.txt`, the dates in `public/sitemap.xml` and the `application/ld+json` block in `index.html`.
 - The site that was live before this one is commit `adefd2390a451686d7537e420bf12579e44e37cc` on the `gh-pages` branch.
 - While the visitor stands still, the floor's reflection is kept and refreshed only now and then. It is live while walking. A phone holds it completely while standing still.
-- The hall opens once everything visible from the entrance is ready. EduStream, Tayyab Chat, the portrait and the layout of the later ayat are prepared just after (`later()` in `src/hall.js`).
-- All light is baked. `src/light.js` holds the one shader every surface uses; nothing is lit live. `bake.py` then `pack.py` in `design-previews/baked-light/` work the light out again (needed if the arches, lamps or sun change), about a minute.
+- The hall opens once everything visible from the entrance is ready. EduStream, Tayyab Chat, the portrait and the layout of the later ayat are prepared just after (step 7 in `src/hall.js`).
+- All light is baked. `src/graphics/baked-light.js` holds the shaders every surface uses; nothing is lit live. `bake.py` then `pack.py` in `design-previews/baked-light/` work the light out again (needed if the arches, lamps or sun change), about a minute.
 - Fixed shapes and the measured layout of the ayat are made ahead of time: `npm run cook` writes `src/img/shapes.bin`. Run it after changing a shape, an ayah or its size. Faces that cannot be seen from the walk or in the floor are left out.
-- Fewer triangles, same look: arch curves use 8 better placed points per cusp, roses beyond 24 m use a lighter flower, hidden undersides and backs are gone, and repeated parts already walked past are not drawn (`repeat` and `ahead` in `src/shapes.js`). At the entrance a phone draws about 89,000 triangles instead of 168,000, and at the last stop 23,000 instead of 108,000.
+- Fewer triangles, same look: arch curves use 8 better placed points per cusp, roses beyond 24 m use a lighter flower, hidden undersides and backs are gone, and repeated parts already walked past are not drawn (`repeat` and `drawOnlyAhead` in `src/graphics/shapes.js`). At the entrance a phone draws about 89,000 triangles instead of 168,000, and at the last stop 23,000 instead of 108,000.
 - On phones the floor mirrors flat pictures of the arches, walls, lamps and exhibits, each standing in its true place, so the reflection still moves with the visitor. Petals, the name, the video queue and the chat screens are mirrored live. `npm run cook` takes the pictures and `design-previews/baked-light/mirror.py` packs them into `src/img/mirror.webp`: run both after changing how the hall or an exhibit looks.
-- Three shared shaders serve every surface (`share` and `bake` in `src/light.js`); differences are settings, not new shaders. Each extra shader costs a phone 0.1 to 0.25 s on a first visit. `early` asks for them before the hall is built.
+- Three shared shaders serve every surface (`share` and `bake` in `src/graphics/baked-light.js`); differences are settings, not new shaders. Each extra shader costs a phone 0.1 to 0.25 s on a first visit. `early` asks for them before the hall is built.
 - Every optimisation, with its before and after numbers, is recorded in `design-previews/LEARNING.md`. Add to it with each new one.
-- Opening sooner: `index.html` starts the downloads first, then tests the graphics card on the same canvas the hall draws on. Pictures unpack away from the main thread (`unpack` in `src/light.js`), shaders of the building start while the rest is still being made (`begin` in `src/hall.js`), and the texts of the other stops are fitted after the hall is open.
+- Opening sooner: `index.html` starts the downloads first, then tests the graphics card on the same canvas the hall draws on. Pictures unpack away from the main thread (`unpack` in `src/graphics/baked-light.js`), shaders of the building start while the rest is still being made (`begin` in `src/graphics/shaders.js`), and the texts of the other stops are fitted after the hall is open.
 - On phones the floor's mirror holds the finished picture, so each surface needs one shader instead of two.
 - Tried and left out: fewer petals on phones (not measurably smoother), WebAssembly (the petals' movement is about 1% of the work).
 - `npm run deploy` now builds first. It publishes to the `bsse23018` GitHub account, so that account must be the active one (`gh auth status` shows it).
@@ -123,4 +123,4 @@ Design ideas not done yet:
 - Computers without a graphics card start on the plain page, with a button into the hall.
 
 ## Phones
-Touch screens under 900 px draw the hall straight to the screen (`lite` in `src/hall.js`): full screen pixels when standing still, never below 1.1 while walking, painted lamp glow instead of the bloom effect. All light is baked, so there are no moving lights any more. Add `?lite` to the address to see that version on a computer. Reason: on a Samsung A12s the first version dropped to 0.75 and looked blurred.
+Touch screens under 900 px draw the hall straight to the screen (`phone` in `src/graphics/device.js`): full screen pixels when standing still, never below 1.1 while walking, painted lamp glow instead of the bloom effect. All light is baked, so there are no moving lights any more. Add `?lite` to the address to see that version on a computer. Reason: on a Samsung A12s the first version dropped to 0.75 and looked blurred.

@@ -2,7 +2,7 @@
 
 For whoever changes tayyabnasir.me next, including its owner a year from now. Read "The short version" and the row you need in "I want to change…".
 
-Other papers: [LEARNING.md](design-previews/LEARNING.md) says why it is fast, with every measurement. [NOTES.md](design-previews/NOTES.md) holds the design decisions, the sources of the ayat and small technical notes.
+Other papers: [CONFIGURATION.md](CONFIGURATION.md) lists every configuration item and how versions work, [CHANGELOG.md](CHANGELOG.md) what each version changed. [LEARNING.md](design-previews/LEARNING.md) says why it is fast, with every measurement. [NOTES.md](design-previews/NOTES.md) holds the design decisions, the sources of the ayat and small technical notes.
 
 ## The short version
 
@@ -21,22 +21,28 @@ npm run deploy    build and publish
 
 ## Where things are
 
-| File | What it holds |
+Start with `src/hall.js`: it is the table of contents and builds everything in order.
+
+| I am looking for… | Go to |
 |---|---|
-| `index.html` | All words, links, search and sharing details, and a small script that starts the downloads and the graphics card early |
-| `src/main.js` | Opens the hall, or falls back to the plain page. Starts the offline helper |
-| `src/hall.js` | The hall: arches, floor, ayat list (`Q`), exhibits, camera stops, walking, sharpness |
-| `src/mughal.js` | Patterns, flowers, petals and wind, picture frames, the garden and sky |
-| `src/light.js` | Baked light and the shared shaders of every surface |
-| `src/mirror.js` | The floor's reflection on phones |
-| `src/shapes.js`, `src/img/shapes.bin` | Shapes worked out ahead of time |
-| `src/style.css` | Text, buttons and the plain page |
-| `public/` | Files served as they are: resume, icons, share picture, `CNAME` |
-| `vite.config.js` | Build steps, including the offline helper `sw.js` |
-| `design-previews/baked-light/` | Tools that bake the light, shapes and mirror pictures |
-| `tools/phone-test.mjs` | Measures the built site on a real Android phone |
-| `tools/resume.mjs` | Makes the resume PDF |
-| `old-site/` | The previous website, kept whole |
+| The words, links and search details | `index.html` |
+| **One stop**: its ayah, exhibit, stand and camera | `src/stops/`, one file each: `welcome`, `nure-asmir`, `aurex`, `edustream`, `tayyab-chat`, `experience`, `contact`. Their order is in `index.js`; every field is explained in `README.md` there |
+| Numbers such as sharpness, walking speed, fog, how many petals | `src/settings.js` |
+| The building | `src/building/`: `arches`, `wall-patterns`, `ayah-panels`, `end-window`, `floor`, `lamps`, `name`. Its size is in `measurements.js`, its colours in `materials.js`, the drawing of every pattern in `patterns.js` |
+| How the ayat are drawn sharply | `src/building/ayah-text.js` |
+| Parts exhibits share | `src/exhibits/`: `stand`, `parts` (boxes, phones, screens), `picture-frame`, `flowers`, `photos` |
+| Everything outside the arches | `src/outside/`: `sky`, `mosques`, `grounds` (lawns, water, trees, kiosks), `fountains`, `birds`, `petals`, `dust` |
+| Moving through the hall | `src/walk/`: `walk` (gliding and stopping), `controls` (buttons, keys, links), `screen-fit` (every screen size), `frame` (what happens in each frame) |
+| The graphics card | `src/graphics/`: `stage` (renderer and camera), `baked-light`, `mirror` (the phone's reflection), `sharpness`, `shaders`, `shapes` (shapes made ahead of time), `finishing`, `glow`, `device` (phone or computer) |
+| How the page begins | `src/main.js` opens the hall, or falls back to the plain page |
+| Text, buttons and the plain page's look | `src/style.css` |
+| Files served as they are | `public/`: resume, icons, share picture, `CNAME` |
+| Build steps, the offline helper `sw.js` | `vite.config.js` |
+| Tools that bake the light, shapes and mirror pictures | `design-previews/baked-light/` |
+| Speed test on a real Android phone, resume maker | `tools/` |
+| The previous website, kept whole | `old-site/` |
+
+Every part receives one object, `hall`, takes from it what it needs and adds what it makes. Under `npm run dev`, type `hall` in the browser's console to look inside.
 
 ## I want to change…
 
@@ -46,12 +52,14 @@ npm run deploy    build and publish
 | The resume | `design-previews/resume/resume.html` | `node tools/resume.mjs` makes a draft to look at, `node tools/resume.mjs publish` writes `public/resume.pdf` |
 | A photo or screenshot | Same name and shape in `src/img/`, as WebP | `aurex` and `nure-desktop` have a small `-far` copy, shown first. The four pictures of the plain page also have a `-720` copy, 720 pixels wide. Replace every copy. Then `cook` (below) |
 | The picture shown when the link is shared | `public/share.jpg`, 1200×630 | |
-| An ayah or its translation | **Both** `index.html` and the list `Q` in `src/hall.js` | Check it letter by letter against Tanzil or Quran.com, then `cook`. The sources are listed in NOTES.md |
-| Shape or place of an arch, frame or exhibit | `src/hall.js`, `src/mughal.js` | `cook` |
-| Arches, lamps or sun, so the light changes | The same files and `bake.py` | `bake.py`, `pack.py`, then `cook` |
-| Colour of a surface | Its material in `src/hall.js` or `src/mughal.js` | `cook`, so the phone's reflection matches |
+| An ayah or its translation | **Both** `index.html` and the stop's file in `src/stops/` | Check it letter by letter against Tanzil or Quran.com, then `cook`. Under `npm run dev` the console says so if the two places differ. The sources are listed in NOTES.md |
+| An exhibit or its stand | The stop's file in `src/stops/` | `cook` |
+| The order of the stops | The list in `src/stops/index.js`, and the sections in `index.html` | Give neighbours opposite sides, then `cook` |
+| Shape of an arch | `src/building/` | `bake.py`, `pack.py`, then `cook` |
+| Lamps or sun, so the light changes | `src/building/lamps.js` and `bake.py` | `bake.py`, `pack.py`, then `cook` |
+| Colour of a surface | `src/building/materials.js`, or the file of that part | `cook`, so the phone's reflection matches |
 | The entrance | As above | Retake `src/img/door-wide.webp` and `door-tall.webp`, the pictures shown while the hall loads. Leave the ayah panel in them empty |
-| Speed of the walk | `walk` and the spring in `frame()` in `src/hall.js` | |
+| Speed of the walk | `WALK` in `src/settings.js` | |
 
 **`cook`** means these two commands, in this order. The first needs Google Chrome, the second Python with `numpy` and `Pillow`:
 
@@ -64,18 +72,21 @@ Then open `src/img/mirror.webp` and check that every arch, lattice and exhibit i
 
 **Light:** `python design-previews/baked-light/bake.py` (about a minute), then `pack.py` in the same folder, then `cook`.
 
-### Adding a stop
+### Adding a project
 
-This is the largest change. Copy how an existing stop, such as Tayyab Chat, is done:
+Tried on 29 December 2026 in a separate copy: the hall made itself 16 m longer, and the walk, buttons, lamps and garden followed without other changes.
 
-1. `index.html`: a new `<section>` with its ayah, text and buttons, in walking order.
-2. `src/hall.js`: a line in `Q` for the ayah, a `plinth(...)` for the stand, a function that builds the exhibit, and its place in `later()`.
-3. `src/hall.js`: one more camera position in **both** lists in `stops()` (upright and wide screens). The lists that name the exhibits in order (`[0,XN,X0,X1,X2,X3]` in `fitText`, the visibility list in `frame()`, and `standing`) need it too.
-4. The stops are 16 m apart (`at:-18, -34, …`). A seventh ayah panel needs a longer hall: `END`, `LEN` and `MID` near the top, and `lampZ`.
-5. `src/mirror.js`: a place for its picture in `AT`.
-6. `cook`, then check every stop on a phone and a laptop.
+1. **Picture:** save it as WebP in `src/img/`, about 1100 to 1400 pixels wide, and a copy 720 pixels wide with `-720` in its name for the plain page.
+2. **Stop file:** copy `src/stops/template.js` to, for example, `src/stops/my-project.js` and fill in the places marked CHANGE.
+3. **List:** in `src/stops/index.js`, add an `import` line and the name in the list, at its place in the walk.
+4. **Words:** in `index.html`, copy a whole `<section>`, put it at the same place, and change its ayah, text, links and picture. The text goes opposite the stand: `class="t"` when the stand is on the right, `class="t r"` when it is on the left.
+5. **Shapes and reflection:** `cook` (above).
+6. **Look:** `npm run dev`, then walk to it on a wide screen and with `&lite` at phone size. The console must show no errors.
+7. **Elsewhere:** `public/llms.txt`, the dates in `public/sitemap.xml` and `application/ld+json`, the resume if it belongs there, and a new version (below).
 
-Replacing a project in an existing stop is far easier than adding one.
+There is room for six exhibits in the picture of the phone's reflection; five are used. For a seventh, make `AH` larger in `src/graphics/mirror.js` and add `exhibit7` to `AT`.
+
+To replace a project instead, change its file in `src/stops/`, its section and its pictures, then follow steps 5 to 7.
 
 ## Rules that must not be broken
 
@@ -84,7 +95,7 @@ Replacing a project in an existing stop is far easier than adding one.
 3. **Every claim is true** and can be explained in an interview.
 4. **This repository is public.** No keys, private notes or other people's details. `design-previews/NOTES-private.md` stays only on the owner's computer.
 5. **On phones, sharp first, then smooth.** Aim: at least 30 frames a second on a Samsung A12s.
-6. **Surfaces use the shared shaders** in `src/light.js`. Each extra kind of shader costs a phone 0.1 to 0.25 s on a first visit. Give new things a normal material: `matte()` converts it.
+6. **Surfaces use the shared shaders** in `src/graphics/baked-light.js`. Each extra kind of shader costs a phone 0.1 to 0.25 s on a first visit. Give new things a normal material: `giveBakedLight()` converts it.
 
 ## Before publishing
 
@@ -103,7 +114,7 @@ gh auth switch --user bsse23018
 npm run deploy
 ```
 
-Then commit the source to `main`. `node_modules/` and an old `dist/` are still tracked by git from the early days, so **do not use `git add .`**. Add only what you changed, for example `git add src index.html public`.
+Then give it a version (see [CHANGELOG.md](CHANGELOG.md)) and commit the source to `main`. `node_modules/` and an old `dist/` are still tracked by git from the early days, so **do not use `git add .`**. Add only what you changed, for example `git add src index.html public`.
 
 The live site follows within a minute or two. A visitor's device keeps old files only until the page changes, so nobody has to clear anything.
 
